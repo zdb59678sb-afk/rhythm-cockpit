@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rhythm &amp; Fuji Hill Cockpit (vívoactive 5 Edition)</title>
+
+  <!-- PWA Meta Tags (iPhone Safari Standalone Mode) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rhythm Cockpit" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235B8A72'/%3E%3Cpath d='M14 44 L28 24 L36 34 L44 22 L52 44 Z' fill='%23FAF9F6' opacity='0.92'/%3E%3Ccircle cx='22' cy='20' r='5' fill='%23D99B52'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235B8A72'/%3E%3Cpath d='M14 44 L28 24 L36 34 L44 22 L52 44 Z' fill='%23FAF9F6' opacity='0.92'/%3E%3Ccircle cx='22' cy='20' r='5' fill='%23D99B52'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Chart.js CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif']
+          },
+          colors: {
+            cream: '#FAF9F6',
+            sage: { DEFAULT: '#5B8A72', light: '#EDF4F0', dark: '#3F6652' },
+            lavender: { DEFAULT: '#8B7EC8', light: '#F2F0FA', dark: '#6658A6' },
+            amberwarm: { DEFAULT: '#D99B52', light: '#FDF6EC', dark: '#A8702D' },
+            coral: { DEFAULT: '#D97777', light: '#FDF1F1', dark: '#A64D4D' },
+            calmblue: { DEFAULT: '#5E8AB4', light: '#EFF5FA', dark: '#3E658A' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #2D3748;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .pt-safe { padding-top: env(safe-area-inset-top); }
+    .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
+    .warm-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE6DF;
+      box-shadow: 0 2px 12px rgba(45, 55, 72, 0.04);
+    }
+    input, select, textarea {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input, select, textarea { font-size: 14px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream text-slate-800 font-sans antialiased">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER                                         -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#EAE6DF] pt-safe">
+    <div class="max-w-4xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-sage flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5 text-cream" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-8 4 5 4-6 4 9H3z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold tracking-tight text-slate-800 truncate">Rhythm &amp; Fuji Hill</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 flex-wrap">
+            <span id="hdr-icu-status" class="font-semibold text-sage-dark">● オフライン</span>
+            <span>|</span>
+            <span id="hdr-wx-mini" class="truncate tabular-nums">🌤 取得中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="copyChatGPTBriefing()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold text-xs shadow-sm transition active:scale-95">
+          💬 ChatGPT相談コピー
+        </button>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#EAE6DF] text-slate-700 font-bold text-xs transition active:scale-95">
+          ↗️ ChatGPTを開く
+        </a>
+        <button onclick="copyDoctorSummary()" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-lavender-light hover:bg-lavender/20 border border-lavender/30 text-lavender-dark font-bold text-xs transition active:scale-95">
+          🩺 受診用7日サマリー
+        </button>
+        <button onclick="refreshAllData()" class="p-2 rounded-xl bg-white hover:bg-slate-50 border border-[#EAE6DF] text-slate-600 transition active:scale-95" title="最新情報を更新">
+          <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop 5-Tab Navigation -->
+    <nav class="hidden md:block border-t border-[#EAE6DF] bg-white/75">
+      <div class="max-w-4xl mx-auto px-4 flex items-center gap-1">
+        <button data-tab="today" onclick="switchTab('today')" class="desktop-tab px-4 py-2.5 text-sm font-bold border-b-2 border-sage text-sage-dark transition">⚡ 今日</button>
+        <button data-tab="rhythm" onclick="switchTab('rhythm')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">⏰ リズム</button>
+        <button data-tab="cycle" onclick="switchTab('cycle')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">🌙 周期</button>
+        <button data-tab="fujihill" onclick="switchTab('fujihill')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">⛰️ フジヒル</button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">⚙️ 設定</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main class="max-w-4xl mx-auto px-3.5 pt-4 pb-safe md:pb-12 space-y-4">
+
+    <!-- Demo Notice Banner -->
+    <div id="demo-banner" class="hidden warm-card rounded-2xl p-3 bg-lavender-light/70 border-lavender/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="text-slate-700">🌱 はじめにイメージしやすいようサンプルデータを表示しています。</span>
+      <button onclick="clearDemoData()" class="px-3 py-1.5 rounded-xl bg-white border border-lavender/40 text-lavender-dark font-bold hover:bg-lavender-light transition">
+        サンプルを消して始める
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: ⚡ 今日 (Today)                                     -->
+    <!-- ========================================================= -->
+    <section id="tab-today" class="tab-panel space-y-4">
+
+      <!-- 4-Level Gentle Status Banner & 5-Axis Status Chips -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">今日のコンディション判定</span>
+            <span id="today-date-lbl" class="text-xs font-semibold text-slate-400 tabular-nums">--</span>
+          </div>
+          <span id="today-phase-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lavender-light text-lavender-dark">--</span>
+        </div>
+
+        <div id="decision-banner" class="p-4 rounded-2xl border space-y-1.5 transition">
+          <div id="decision-title" class="text-base sm:text-lg font-extrabold leading-snug">判定中...</div>
+          <p id="decision-message" class="text-xs sm:text-sm leading-relaxed opacity-95">--</p>
+        </div>
+
+        <!-- 5-Axis Status Chips -->
+        <div id="five-axis-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+        <!-- Quick Copy & Open Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <button onclick="copyChatGPTBriefing()" class="py-2.5 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold text-xs transition active:scale-95">
+            💬 ChatGPT相談コピー
+          </button>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 border border-sage/40 text-sage-dark font-bold text-xs text-center transition active:scale-95">
+            ↗️ ChatGPTを開く
+          </a>
+          <button onclick="copyDoctorSummary()" class="py-2.5 px-3 rounded-xl bg-lavender-light hover:bg-lavender/20 border border-lavender/30 text-lavender-dark font-bold text-xs transition active:scale-95">
+            🩺 受診用7日サマリー
+          </button>
+        </div>
+      </div>
+
+      <!-- Weather & 48h Barometric Pressure Card -->
+      <div class="warm-card rounded-3xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-calmblue-dark">🌤 天気・気圧の変化 (Open-Meteo)</span>
+            <span id="wx-city-lbl" class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">📍 白山市</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="wx-level-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border">--</span>
+            <button onclick="requestGPSWeather()" class="px-2.5 py-1 rounded-lg bg-calmblue-light text-calmblue-dark text-[11px] font-bold hover:opacity-80 transition">
+              📍 現在地
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
+          <div class="p-2.5 rounded-2xl bg-cream border border-[#EAE6DF]">
+            <div class="text-[10px] text-slate-500">天気 / 気温</div>
+            <div id="wx-temp" class="text-sm font-extrabold text-slate-800 mt-0.5">--</div>
+            <div id="wx-hum" class="text-[10px] text-slate-500">湿度 --%</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-cream border border-[#EAE6DF]">
+            <div class="text-[10px] text-slate-500">現在気圧</div>
+            <div id="wx-press" class="text-sm font-extrabold text-calmblue-dark mt-0.5">-- hPa</div>
+            <div class="text-[10px] text-slate-500">海面更正</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-cream border border-[#EAE6DF]">
+            <div class="text-[10px] text-slate-500">6h / 24h変化</div>
+            <div id="wx-delta" class="text-xs font-extrabold text-slate-700 mt-1">-- / --</div>
+            <div class="text-[10px] text-slate-500">hPa</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-cream border border-[#EAE6DF]">
+            <div class="text-[10px] text-slate-500">本日の寒暖差</div>
+            <div id="wx-diurnal" class="text-sm font-extrabold text-amberwarm-dark mt-0.5">-- ℃</div>
+            <div class="text-[10px] text-slate-500">日較差</div>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] text-slate-500">
+            <span>48時間 気圧推移（過去24h ◀ 現在 ▶ 先24h予報）</span>
+            <span class="text-lavender-dark font-semibold">破線＝現在時刻</span>
+          </div>
+          <div class="relative h-36 w-full bg-cream rounded-2xl p-2 border border-[#EAE6DF]">
+            <canvas id="chart-pressure-48h"></canvas>
+          </div>
+        </div>
+
+        <div id="wx-cycle-alert" class="hidden p-3 rounded-2xl bg-amberwarm-light border border-amberwarm/40 text-xs text-amberwarm-dark leading-relaxed"></div>
+      </div>
+
+      <!-- vívoactive 5 朝30秒ログ -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-800">⌚ vívoactive 5 朝30秒ログ</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">全部埋めなくて大丈夫。わかる項目だけ記録して保存できます。</p>
+          </div>
+          <input type="date" id="log-date" onchange="loadMorningLogForm(this.value)" class="px-2.5 py-1.5 rounded-xl bg-cream border border-[#DDD7CC] text-xs font-semibold text-slate-700 tabular-nums" />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">起床時刻</label>
+            <input type="time" id="in-wake" oninput="previewWakeDrift()" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-800 tabular-nums" />
+            <div id="in-wake-drift-lbl" class="text-[10px] text-slate-500 tabular-nums">目標とのズレ: --</div>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">昨夜の就寝時刻</label>
+            <input type="time" id="in-bed" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-800 tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">睡眠時間 (h)</label>
+            <input type="number" id="in-sleep-h" step="0.1" min="0" max="18" placeholder="例: 7.2" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-800 tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">ストレス平均 (0-100)</label>
+            <input type="number" id="in-stress" min="0" max="100" placeholder="例: 28" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-amberwarm-dark tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">Body Battery Max</label>
+            <input type="number" id="in-bb" min="0" max="100" placeholder="例: 78" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-sage-dark tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">Body Battery Min</label>
+            <input type="number" id="in-bb-min" min="0" max="100" placeholder="例: 24" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-600 tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">夜間 HRV (ms)</label>
+            <input type="number" id="in-hrv" min="10" max="200" placeholder="例: 58" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-800 tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">安静心拍 RHR (bpm)</label>
+            <input type="number" id="in-rhr" min="30" max="120" placeholder="例: 54" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold text-slate-800 tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Mood Selector (-2 to +2) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700">気分・エネルギーの波（-2 〜 +2）</label>
+            <span id="mood-desc-lbl" class="text-[11px] font-bold text-sage-dark">0: 落ち着いている</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" onclick="selectMood(-2)" data-mood="-2" class="mood-btn py-2.5 rounded-xl border text-xs font-bold transition">-2<span class="block text-[9px] font-normal">かなり落ち込み</span></button>
+            <button type="button" onclick="selectMood(-1)" data-mood="-1" class="mood-btn py-2.5 rounded-xl border text-xs font-bold transition">-1<span class="block text-[9px] font-normal">やや低め</span></button>
+            <button type="button" onclick="selectMood(0)" data-mood="0" class="mood-btn py-2.5 rounded-xl border text-xs font-bold transition">0<span class="block text-[9px] font-normal">落ち着いている</span></button>
+            <button type="button" onclick="selectMood(1)" data-mood="1" class="mood-btn py-2.5 rounded-xl border text-xs font-bold transition">+1<span class="block text-[9px] font-normal">やや高め</span></button>
+            <button type="button" onclick="selectMood(2)" data-mood="2" class="mood-btn py-2.5 rounded-xl border text-xs font-bold transition">+2<span class="block text-[9px] font-normal">ハイ・過覚醒気味</span></button>
+          </div>
+        </div>
+
+        <!-- Cycle Symptoms (0-5) & Clickable Tags -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700">体調・周期のつらさ（0: なし 〜 5: つらい）</label>
+            <span id="sym-val-lbl" class="text-xs font-bold text-lavender-dark tabular-nums">1 / 5</span>
+          </div>
+          <div class="grid grid-cols-6 gap-1.5">
+            <button type="button" onclick="selectSym(0)" data-sym="0" class="sym-btn py-2 rounded-xl border text-xs font-bold">0</button>
+            <button type="button" onclick="selectSym(1)" data-sym="1" class="sym-btn py-2 rounded-xl border text-xs font-bold">1</button>
+            <button type="button" onclick="selectSym(2)" data-sym="2" class="sym-btn py-2 rounded-xl border text-xs font-bold">2</button>
+            <button type="button" onclick="selectSym(3)" data-sym="3" class="sym-btn py-2 rounded-xl border text-xs font-bold">3</button>
+            <button type="button" onclick="selectSym(4)" data-sym="4" class="sym-btn py-2 rounded-xl border text-xs font-bold">4</button>
+            <button type="button" onclick="selectSym(5)" data-sym="5" class="sym-btn py-2 rounded-xl border text-xs font-bold">5</button>
+          </div>
+          <div id="sym-tags-wrap" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-slate-600">ひとことメモ</label>
+          <input type="text" id="in-memo" placeholder="例: 朝カーテンを開けられた。少し眠いので今日は散歩だけ。" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-[#DDD7CC] text-xs text-slate-800" />
+        </div>
+
+        <button onclick="saveMorningLog()" class="w-full py-3 rounded-2xl bg-sage hover:bg-sage-dark text-white font-extrabold text-sm shadow-sm transition active:scale-95">
+          今日のログを保存して判定を更新
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ⏰ リズム (IPSRT & Morning Ride Ladder)             -->
+    <!-- ========================================================= -->
+    <section id="tab-rhythm" class="tab-panel hidden space-y-4">
+
+      <!-- IPSRT Daily Anchors -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-800">🌿 今日の5つのリズムアンカー (IPSRT)</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">目標：起床 <strong id="rhy-target-wake" class="text-sage-dark">06:30</strong> / 就寝 <strong id="rhy-target-bed" class="text-lavender-dark">23:00</strong></p>
+          </div>
+          <span id="rhy-anchor-count" class="px-3 py-1 rounded-full bg-sage-light text-sage-dark font-extrabold text-xs tabular-nums">0 / 5 達成</span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-[#EAE6DF] overflow-hidden">
+          <div id="rhy-anchor-bar" class="h-full rounded-full bg-sage transition-all" style="width:0%"></div>
+        </div>
+
+        <div id="anchor-checklist" class="space-y-2"></div>
+        <div id="anchor-praise" class="p-3 rounded-2xl bg-cream border border-[#EAE6DF] text-xs text-slate-600 leading-relaxed"></div>
+      </div>
+
+      <!-- Anti-all-or-nothing Morning Ride Ladder -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-800">🪜 朝練ステップアップ階段（今日の達成段をタップ）</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">「やるか・やらないか（0か100か）」を卒業。Step 0 ができたら今日の花丸です◎</p>
+        </div>
+        <div id="ladder-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 7-Day Trend Chart -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <h3 class="text-sm font-extrabold text-slate-800">📊 7日間の睡眠時間・Body Battery Max・気分の推移</h3>
+          <span class="text-[11px] text-slate-500">波が穏やかなほど自律神経が安定</span>
+        </div>
+        <div class="relative h-56 w-full">
+          <canvas id="chart-rhythm-7d"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 🌙 周期 (Female Biorhythm)                          -->
+    <!-- ========================================================= -->
+    <section id="tab-cycle" class="tab-panel hidden space-y-4">
+
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold text-lavender-dark">🌙 女性バイオリズム &amp; 自動補正</span>
+            <h2 id="cyc-current-title" class="text-base font-extrabold text-slate-800 mt-0.5">--</h2>
+          </div>
+          <button onclick="recordPeriodStartToday()" class="px-3.5 py-2 rounded-xl bg-coral-light hover:bg-coral/20 border border-coral/40 text-coral-dark font-extrabold text-xs transition active:scale-95">
+            🩸 生理開始日を記録 (Day 1)
+          </button>
+        </div>
+
+        <div id="cyc-correction-box" class="p-3.5 rounded-2xl bg-lavender-light/70 border border-lavender/30 text-xs text-slate-700 leading-relaxed"></div>
+      </div>
+
+      <!-- Color-Coded Monthly Cycle Calendar -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="shiftCalMonth(-1)" class="px-2.5 py-1 rounded-lg bg-cream border border-[#DDD7CC] text-xs font-bold text-slate-600">◀</button>
+            <h3 id="cal-title" class="text-sm font-extrabold text-slate-800 tabular-nums">--</h3>
+            <button onclick="shiftCalMonth(1)" class="px-2.5 py-1 rounded-lg bg-cream border border-[#DDD7CC] text-xs font-bold text-slate-600">▶</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+            <span class="inline-flex items-center gap-1 text-coral-dark"><span class="w-2.5 h-2.5 rounded-full bg-coral"></span>月経期</span>
+            <span class="inline-flex items-center gap-1 text-sage-dark"><span class="w-2.5 h-2.5 rounded-full bg-sage"></span>卵胞期</span>
+            <span class="inline-flex items-center gap-1 text-amberwarm-dark"><span class="w-2.5 h-2.5 rounded-full bg-amberwarm"></span>排卵期</span>
+            <span class="inline-flex items-center gap-1 text-lavender-dark"><span class="w-2.5 h-2.5 rounded-full bg-lavender"></span>黄体期</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
+          <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+        </div>
+        <div id="cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+
+      <!-- Phase-Specific Gentle Training & Nutrition Tips -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-800">🍀 フェーズ別のやさしいトレーニング &amp; 栄養ヒント</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+          <div class="p-3 rounded-2xl bg-coral-light/60 border border-coral/25 space-y-1">
+            <div class="font-extrabold text-coral-dark">🩸 月経期（Day 1〜5）</div>
+            <p class="text-slate-700">つらさ優先で休んでOK。出血で失われる<strong>鉄分（赤身肉・あさり・ほうれん草）＋ビタミンC</strong>を意識し、お腹と足首を温めましょう。</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-sage-light/70 border border-sage/25 space-y-1">
+            <div class="font-extrabold text-sage-dark">🌱 卵胞期（Day 6〜排卵前）</div>
+            <p class="text-slate-700">心身が比較的安定しやすい時期。朝練ステップアップやZ2ベース走を気持ちよく試しやすいですが、やりすぎ（過覚醒）にだけ少しブレーキを。</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-amberwarm-light/70 border border-amberwarm/30 space-y-1">
+            <div class="font-extrabold text-amberwarm-dark">✨ 排卵期（排卵前後）</div>
+            <p class="text-slate-700">調子が上がりやすい反面、関節が少し緩みやすい時期。乗り始めは5〜10分ほど軽めのギアでウォームアップを。</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-lavender-light/70 border border-lavender/30 space-y-1">
+            <div class="font-extrabold text-lavender-dark">🌙 黄体期（高温期〜生理前）</div>
+            <p class="text-slate-700">RHR上昇・HRV低下・むくみ（体重+1〜2kg）は<strong>正常な生理現象</strong>で怠けではありません。<strong>糖質・水分・マグネシウム</strong>をしっかり補い、極端な食事制限（RED-S）は避けましょう。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ⛰️ フジヒル (Mt. Fuji Hill Climb & Rides)          -->
+    <!-- ========================================================= -->
+    <section id="tab-fujihill" class="tab-panel hidden space-y-4">
+
+      <!-- Target Race Card & Race-Day Cycle Prediction -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold text-sage-dark">⛰️ ターゲットレース</span>
+            <h2 id="fuji-name-lbl" class="text-base sm:text-lg font-extrabold text-slate-800 mt-0.5">富士ヒルクライム</h2>
+            <p id="fuji-sub-lbl" class="text-xs text-slate-500 tabular-nums mt-0.5">--</p>
+          </div>
+          <div class="text-right tabular-nums">
+            <div id="fuji-days-left" class="text-2xl font-black text-sage-dark leading-none">あと -- 日</div>
+            <div id="fuji-weeks-left" class="text-[11px] text-slate-500 mt-1">約 -- 週間</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-lavender-light/70 border border-lavender/30 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-lavender-dark">🌙 レース当日の周期フェーズ予測</span>
+            <span id="fuji-race-phase" class="px-2.5 py-0.5 rounded-full bg-white border border-lavender/30 text-[11px] font-bold text-lavender-dark">--</span>
+          </div>
+          <p id="fuji-race-advice" class="text-slate-700 leading-relaxed">--</p>
+        </div>
+
+        <!-- Consistency Progress -->
+        <div class="p-3 rounded-2xl bg-cream border border-[#EAE6DF] text-xs text-slate-600 leading-relaxed">
+          🌱 <strong>CTL（体力値）を追いかけすぎなくて大丈夫です。</strong>最初の1〜2ヶ月は「起床リズムの安定」と「週2〜3回の気持ちよい有酸素の積み上げ」が富士ヒル完走への一番の近道です。
+        </div>
+      </div>
+
+      <!-- Recent Activities from Intervals.icu (or Demo) -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800">🚲 直近のライド・アクティビティ</h3>
+            <p class="text-[11px] text-slate-500">Intervals.icu 連携データ（消費kJから推奨回復糖質を自動計算）</p>
+          </div>
+          <span id="fuji-act-source" class="px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark text-[10px] font-bold">サンプル表示</span>
+        </div>
+
+        <div id="fuji-activities-list" class="divide-y divide-[#EAE6DF]"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: ⚙️ 設定 (Settings & Backup)                         -->
+    <!-- ========================================================= -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4">
+
+      <!-- Intervals.icu Standard Integration -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-800">⌚ Intervals.icu 標準連携（Garmin vívoactive 5）</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+            Garmin Connect → Intervals.icu を接続（ActivitiesとWellnessを許可）し、Settings → Developer Settings の ID と API Key を入力すると、直近14日間の睡眠・HRV・安静心拍・ライドを自動取得します。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">Athlete ID</label>
+            <input type="text" id="set-icu-id" placeholder="例: i123456 または 0" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] tabular-nums" />
+          </div>
+          <div class="sm:col-span-2 space-y-1">
+            <label class="font-bold text-slate-600">Intervals.icu API Key</label>
+            <input type="password" id="set-icu-key" placeholder="未設定でもオフラインで全機能使えます" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC]" />
+          </div>
+        </div>
+
+        <button onclick="saveAndSyncIntervals()" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold text-xs transition active:scale-95">
+          🔄 今すぐ同期テスト
+        </button>
+        <div id="icu-status-msg" class="hidden p-2.5 rounded-xl text-xs"></div>
+      </div>
+
+      <!-- Rhythm, Cycle & Race Settings -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <h3 class="text-sm font-extrabold text-slate-800">🌿 生活リズム・周期・ターゲットレース設定</h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">目標起床時刻</label>
+            <input type="time" id="set-wake" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">目標就寝時刻</label>
+            <input type="time" id="set-bed" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">直近の生理開始日</label>
+            <input type="date" id="set-last-period" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">平均周期長 (日)</label>
+            <input type="number" id="set-cycle-len" min="21" max="45" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">平均月経日数 (日)</label>
+            <input type="number" id="set-period-len" min="2" max="10" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">レース名</label>
+            <input type="text" id="set-race-name" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">レース開催日</label>
+            <input type="date" id="set-race-date" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] font-bold tabular-nums" />
+          </div>
+          <div class="col-span-2 space-y-1">
+            <label class="font-bold text-slate-600">目標ゴール</label>
+            <input type="text" id="set-race-goal" placeholder="例: 笑顔で完走 / ブロンズ挑戦" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC]" />
+          </div>
+        </div>
+
+        <button onclick="saveCoreSettings()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white font-extrabold text-xs transition active:scale-95">
+          設定を保存する
+        </button>
+      </div>
+
+      <!-- Weather Settings -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800">🌤 天気・気圧の位置設定 (Open-Meteo)</h3>
+            <p class="text-[11px] text-slate-500">APIキー不要・無料で気圧変化を取得します</p>
+          </div>
+          <button onclick="requestGPSWeather()" class="px-3 py-1.5 rounded-xl bg-calmblue-light text-calmblue-dark font-bold text-xs">
+            📍 GPSで現在地を取得
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">デフォルト地点名</label>
+            <input type="text" id="set-wx-city" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">緯度 (Lat)</label>
+            <input type="number" step="0.001" id="set-wx-lat" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] tabular-nums" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-600">経度 (Lon)</label>
+            <input type="number" step="0.001" id="set-wx-lon" class="w-full px-3 py-2 rounded-xl bg-cream border border-[#DDD7CC] tabular-nums" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold text-slate-600">気圧感受性:</span>
+            <div class="inline-flex rounded-xl bg-cream border border-[#DDD7CC] p-1 gap-1">
+              <button type="button" onclick="setWxSens('low')" data-wxs="low" class="wxs-btn px-3 py-1 rounded-lg text-xs font-bold">低</button>
+              <button type="button" onclick="setWxSens('mid')" data-wxs="mid" class="wxs-btn px-3 py-1 rounded-lg text-xs font-bold">中</button>
+              <button type="button" onclick="setWxSens('high')" data-wxs="high" class="wxs-btn px-3 py-1 rounded-lg text-xs font-bold">高</button>
+            </div>
+          </div>
+          <button onclick="saveWxSettings()" class="px-4 py-2 rounded-xl bg-calmblue text-white font-bold text-xs transition active:scale-95">
+            地点を保存して更新
+          </button>
+        </div>
+      </div>
+
+      <!-- Data Backup (File Export / Import) -->
+      <div class="warm-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-800">💾 データバックアップ・復元 (JSONファイル)</h3>
+        <p class="text-[11px] text-slate-500">記録はすべてこの端末内だけに保存されます。月に1回JSONファイルを保存しておくと安心です。</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackupFile()" class="px-4 py-2 rounded-xl bg-cream border border-[#DDD7CC] text-slate-700 font-bold text-xs">
+            📥 JSONエクスポート (保存)
+          </button>
+          <label class="px-4 py-2 rounded-xl bg-cream border border-[#DDD7CC] text-slate-700 font-bold text-xs cursor-pointer">
+            📤 JSONインポート (復元)
+            <input type="file" id="import-json-file" accept=".json,application/json" onchange="importBackupFile(event)" class="hidden" />
+          </label>
+          <button onclick="resetToDemoData()" class="px-4 py-2 rounded-xl bg-coral-light border border-coral/30 text-coral-dark font-bold text-xs">
+            デモデータに戻す
+          </button>
+        </div>
+      </div>
+
+      <!-- Medical Disclaimer -->
+      <div class="p-4 rounded-3xl bg-lavender-light/60 border border-lavender/30 text-xs text-slate-600 leading-relaxed space-y-1">
+        <div class="font-extrabold text-lavender-dark">🌿 ご利用にあたって（医療に関するご案内）</div>
+        <p>このアプリは、生活リズムや体調の波をご自身でやさしく振り返るためのセルフケア支援ツールであり、医療機器や診断ツールではありません。つらさが強いときや眠れない日が続くときは、無理をせずかかりつけ医へご相談ください。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS)                     -->
+  <!-- ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAE6DF] bottom-nav-safe">
+    <div class="grid grid-cols-5 h-16">
+      <button data-tab="today" onclick="switchTab('today')" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-sage-dark">
+        <span class="text-lg leading-none">⚡</span>
+        <span class="text-[10px] font-bold">今日</span>
+      </button>
+      <button data-tab="rhythm" onclick="switchTab('rhythm')" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">⏰</span>
+        <span class="text-[10px] font-semibold">リズム</span>
+      </button>
+      <button data-tab="cycle" onclick="switchTab('cycle')" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">🌙</span>
+        <span class="text-[10px] font-semibold">周期</span>
+      </button>
+      <button data-tab="fujihill" onclick="switchTab('fujihill')" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">⛰️</span>
+        <span class="text-[10px] font-semibold">フジヒル</span>
+      </button>
+      <button data-tab="settings" onclick="switchTab('settings')" class="mobile-tab flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <span class="text-lg leading-none">⚙️</span>
+        <span class="text-[10px] font-semibold">設定</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[90%] max-w-sm text-center">
+    <div id="toast-box" class="px-4 py-3 rounded-2xl bg-sage text-white text-xs font-bold shadow-lg">
+      <span id="toast-text">完了しました</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION SCRIPT                                        -->
+  <!-- ========================================================= -->
+  <script>
+    'use strict';
+
+    const STORE_KEY = 'rhythm_fujihill_va5_v2';
+    const SYM_TAGS = ['頭痛', '腹痛', 'むくみ', '眠気', 'イライラ', 'だるさ', '関節痛'];
+    const MOOD_LABELS = {
+      '-2': '-2: かなり落ち込み',
+      '-1': '-1: やや低め',
+      '0': '0: 落ち着いている',
+      '1': '+1: やや高め',
+      '2': '+2: ハイ・過覚醒気味'
+    };
+    const ANCHORS = [
+      { id: 'wake', label: '目標時刻±30分以内に起床', icon: '⏰' },
+      { id: 'light', label: '朝日を5分浴びる', icon: '☀️' },
+      { id: 'breakfast', label: '朝食をとる', icon: '🥣' },
+      { id: 'social', label: '日中の活動 / 人との接点', icon: '🌿' },
+      { id: 'phone', label: '就寝1時間前にスマホを置く', icon: '🌙' }
+    ];
+    const LADDER_STEPS = [
+      { step: 0, title: 'Step 0：カーテンを開けて朝日を浴びるだけ', desc: 'これだけで合格◎ まずは体内時計をやさしくリセット。' },
+      { step: 1, title: 'Step 1：サイクルウェアに着替える', desc: '着替えられたら大成功。そのまま休んでもOKです。' },
+      { step: 2, title: 'Step 2：バイクにまたがり5分だけ軽く回す', desc: '5分回せたら花丸。脚をほぐすだけで十分です。' },
+      { step: 3, title: 'Step 3：15分 Z1 ゆる回し', desc: '息が弾まないペースで15分。朝の空気を楽しみます。' },
+      { step: 4, title: 'Step 4：30分 朝練 (Z1〜Z2)', desc: '生活リズムを崩さない範囲で有酸素の土台づくり。' },
+      { step: 5, title: 'Step 5：60分 ベース走', desc: '一定リズムで60分回せれば、富士ヒルの完走力がぐっと近づきます。' }
+    ];
+
+    function fmtISO(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function addDays(iso, delta) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return fmtISO(new Date(y, m - 1, d + delta));
+    }
+    function diffDays(fromISO, toISO) {
+      const [y1, m1, d1] = fromISO.split('-').map(Number);
+      const [y2, m2, d2] = toISO.split('-').map(Number);
+      return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+    }
+    function timeToMins(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function calcWakeDrift(actualWake, targetWake) {
+      const a = timeToMins(actualWake);
+      const t = timeToMins(targetWake);
+      if (a == null || t == null) return null;
+      return a - t;
+    }
+    function mapWmo(code) {
+      if (code === 0) return { icon: '☀️', text: '快晴' };
+      if (code <= 3) return { icon: '⛅', text: '晴れ時々曇り' };
+      if (code <= 48) return { icon: '🌫️', text: '霧' };
+      if (code <= 67) return { icon: '🌧️', text: '雨' };
+      if (code <= 77) return { icon: '❄️', text: '雪' };
+      return { icon: '🌦️', text: '変わりやすい天気' };
+    }
+
+    const TODAY = fmtISO(new Date());
+
+    function createDemoState() {
+      const logs = {};
+      const samples = [
+        { d: -6, wake: '07:15', bed: '23:40', sleepH: 7.1, bb: 66, bbMin: 22, stress: 35, hrv: 54, rhr: 55, mood: -1, sym: 2, tags: ['眠気'], anchors: ['light', 'breakfast'], step: 0, memo: '少し起きるのが重かった。' },
+        { d: -5, wake: '07:00', bed: '23:25', sleepH: 7.3, bb: 74, bbMin: 25, stress: 30, hrv: 57, rhr: 54, mood: 0, sym: 1, tags: [], anchors: ['light', 'breakfast', 'social'], step: 1, memo: '着替えまでできた。' },
+        { d: -4, wake: '06:45', bed: '23:10', sleepH: 7.5, bb: 81, bbMin: 28, stress: 26, hrv: 60, rhr: 53, mood: 0, sym: 0, tags: [], anchors: ['wake', 'light', 'breakfast', 'social', 'phone'], step: 3, memo: '朝15分ゆる回しできた！' },
+        { d: -3, wake: '06:40', bed: '23:05', sleepH: 7.6, bb: 83, bbMin: 30, stress: 24, hrv: 61, rhr: 53, mood: 0, sym: 0, tags: [], anchors: ['wake', 'light', 'breakfast', 'phone'], step: 2, memo: '穏やかに過ごせた。' },
+        { d: -2, wake: '06:55', bed: '23:20', sleepH: 7.2, bb: 72, bbMin: 24, stress: 32, hrv: 56, rhr: 55, mood: 0, sym: 1, tags: ['むくみ'], anchors: ['wake', 'light', 'breakfast', 'social'], step: 3, memo: '黄体期で少しむくみあり。' },
+        { d: -1, wake: '07:00', bed: '23:20', sleepH: 7.0, bb: 70, bbMin: 23, stress: 33, hrv: 55, rhr: 55, mood: 0, sym: 1, tags: ['眠気'], anchors: ['wake', 'light', 'breakfast'], step: 0, memo: '無理せず朝日だけ浴びた。' },
+        { d: 0, wake: '06:45', bed: '23:10', sleepH: 7.4, bb: 78, bbMin: 26, stress: 28, hrv: 58, rhr: 54, mood: 0, sym: 1, tags: ['眠気'], anchors: ['wake', 'light', 'breakfast'], step: 2, memo: 'カーテンを開けて5分だけ回せた。' }
+      ];
+      samples.forEach(s => {
+        const dt = addDays(TODAY, s.d);
+        const copy = { ...s };
+        delete copy.d;
+        logs[dt] = copy;
+      });
+
+      return {
+        isDemo: true,
+        icuSynced: false,
+        settings: {
+          icuId: '0',
+          icuKey: '',
+          targetWake: '06:30',
+          targetBed: '23:00',
+          lastPeriod: addDays(TODAY, -21),
+          cycleLen: 28,
+          periodLen: 5,
+          wxCity: '白山市',
+          wxLat: 36.514,
+          wxLon: 136.565,
+          wxSens: 'mid',
+          raceName: '富士ヒルクライム',
+          raceDate: '2027-06-06',
+          raceGoal: '笑顔で完走 / ブロンズ目標'
+        },
+        logs,
+        icuRides: [
+          { start_date_local: `${addDays(TODAY, -4)}T06:50:00`, name: '朝のゆる回し (Z1)', moving_time: 1200, distance: 8200, average_heartrate: 118, icu_joules: 115000 },
+          { start_date_local: `${addDays(TODAY, -2)}T07:10:00`, name: 'Zwift 30分ベース走', moving_time: 1800, distance: 14500, average_heartrate: 132, icu_joules: 210000 }
+        ]
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return createDemoState();
+    }
+
+    let app = loadAppState();
+    let weather = null;
+    let formMood = 0;
+    let formSym = 1;
+    let formTags = [];
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let pressureChart = null;
+    let rhythmChart = null;
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(app));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // WEATHER & 48H BAROMETRIC PRESSURE (OPEN-METEO)
+    // =========================================================================
+    async function fetchWeather() {
+      const { wxLat, wxLon, wxCity } = app.settings;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${wxLat}&longitude=${wxLon}&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl&hourly=temperature_2m,pressure_msl&past_days=1&forecast_days=2&timezone=auto`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('wx');
+        const data = await res.json();
+        const times = data.hourly.time || [];
+        const press = data.hourly.pressure_msl || [];
+        const temps = data.hourly.temperature_2m || [];
+        const nowStr = (data.current?.time || '').slice(0, 13);
+        let idx = times.findIndex(t => t.startsWith(nowStr));
+        if (idx < 0) idx = Math.min(24, Math.floor(press.length / 2));
+
+        const start = Math.max(0, idx - 24);
+        const end = Math.min(press.length - 1, idx + 24);
+        const labels48 = times.slice(start, end + 1).map(t => t.slice(11, 16));
+        const press48 = press.slice(start, end + 1).map(v => +Number(v).toFixed(1));
+        const nowRelIdx = idx - start;
+
+        const pNow = +(press[idx] ?? data.current?.pressure_msl ?? 1013).toFixed(1);
+        const p6 = +(press[Math.max(0, idx - 6)] ?? pNow).toFixed(1);
+        const p24 = +(press[Math.max(0, idx - 24)] ?? pNow).toFixed(1);
+        const d6 = +(pNow - p6).toFixed(1);
+        const d24 = +(pNow - p24).toFixed(1);
+        const wmo = mapWmo(data.current?.weather_code ?? 1);
+
+        const todayPrefix = (times[idx] || '').slice(0, 10);
+        const todayTemps = temps.filter((_, i) => (times[i] || '').startsWith(todayPrefix));
+        const diurnal = todayTemps.length ? +(Math.max(...todayTemps) - Math.min(...todayTemps)).toFixed(1) : 6.0;
+
+        let level = '安定', rank = 0;
+        if (d6 <= -4 || d24 <= -6) { level = '気圧低下・警戒'; rank = 2; }
+        else if (d6 <= -2 || d24 <= -4 || diurnal >= 10) { level = 'やや低下・注意'; rank = 1; }
+
+        weather = {
+          city: wxCity, icon: wmo.icon, text: wmo.text,
+          temp: +(data.current?.temperature_2m ?? 10).toFixed(1),
+          hum: Math.round(data.current?.relative_humidity_2m ?? 60),
+          diurnal, pNow, d6, d24, level, rank,
+          labels48, press48, nowRelIdx
+        };
+      } catch (_) {
+        const labels48 = [], press48 = [];
+        for (let i = -24; i <= 24; i++) {
+          labels48.push(`${String((new Date().getHours() + i + 48) % 24).padStart(2, '0')}:00`);
+          press48.push(+(1013 - i * 0.1).toFixed(1));
+        }
+        weather = {
+          city: wxCity, icon: '⛅', text: '晴れ時々曇り', temp: 9.5, hum: 62, diurnal: 6.5,
+          pNow: 1012.4, d6: -1.8, d24: -3.2, level: '安定', rank: 0, labels48, press48, nowRelIdx: 24
+        };
+      }
+    }
+
+    function requestGPSWeather() {
+      if (!navigator.geolocation) return showToast('位置情報に対応していません', true);
+      showToast('現在地を取得しています...');
+      navigator.geolocation.getCurrentPosition(async pos => {
+        app.settings.wxLat = +pos.coords.latitude.toFixed(3);
+        app.settings.wxLon = +pos.coords.longitude.toFixed(3);
+        app.settings.wxCity = `現在地 (${app.settings.wxLat}, ${app.settings.wxLon})`;
+        saveAppState();
+        await fetchWeather();
+        renderAll();
+        showToast('現在地の天気・気圧を更新しました');
+      }, () => showToast('位置情報が許可されませんでした（デフォルト地点を使用）', true), { timeout: 8000 });
+    }
+
+    // =========================================================================
+    // FEMALE BIORHYTHM & 4-LEVEL GENTLE EVALUATION
+    // =========================================================================
+    function getCycleInfo(iso) {
+      const { lastPeriod, cycleLen, periodLen } = app.settings;
+      const diff = diffDays(lastPeriod, iso);
+      const day = (((diff % cycleLen) + cycleLen) % cycleLen) + 1;
+      const ovDay = Math.max(8, cycleLen - 14);
+
+      if (day <= periodLen) {
+        return {
+          day, key: 'menstrual', label: '月経期', isSensitive: true,
+          calCls: 'bg-coral-light border-coral/40 text-coral-dark',
+          note: '月経期は出血やホルモン低下でだるさ・眠気が出やすい時期。今日は「無理をしないこと」がいちばんのコンディショニングです。鉄分と温かさを意識して。',
+          raceAdvice: 'レース当日が月経期の予測です。症状が軽ければ走れますが、2週間前からの鉄分補給と冷え対策を準備しておくと安心です。'
+        };
+      }
+      if (day < ovDay - 1) {
+        return {
+          day, key: 'follicular', label: '卵胞期', isSensitive: false,
+          calCls: 'bg-sage-light border-sage/40 text-sage-dark',
+          note: '卵胞期は心身が比較的落ち着きやすく、朝練のステップアップを試しやすい時期です。調子が良い日でも「やりすぎず腹八分」を心がけると波が安定します。',
+          raceAdvice: 'レース当日が卵胞期（比較的安定しやすい時期）の予測です。普段通りのリズムと補給で気持ちよく挑めそうです。'
+        };
+      }
+      if (day <= ovDay + 1) {
+        return {
+          day, key: 'ovulation', label: '排卵期', isSensitive: false,
+          calCls: 'bg-amberwarm-light border-amberwarm/40 text-amberwarm-dark',
+          note: '排卵期はエネルギーが出やすい反面、関節が少し緩みやすい時期。乗り始めは軽いギアでゆっくり温めましょう。',
+          raceAdvice: 'レース当日が排卵期前後の予測です。スタート前のストレッチと軽めのウォームアップを丁寧に行いましょう。'
+        };
+      }
+      return {
+        day, key: 'luteal', label: '黄体期', isSensitive: true,
+        calCls: 'bg-lavender-light border-lavender/40 text-lavender-dark',
+        note: '【黄体期の自動補正ON】この時期の「安静心拍(RHR)上昇・HRV低下・むくみ（体重+1〜2kg）・強い眠気」は正常な生理現象であり、怠けやオーバートレーニングではありません。食事を絞らず、糖質・水分・マグネシウムをやさしく補いましょう。',
+        raceAdvice: 'レース当日が黄体期（高温期）の予測です。発汗が増えやすくむくみも出やすい時期なので、水分・電解質と糖質補給を少し多めに用意すると安心です。'
+      };
+    }
+
+    function evaluateToday() {
+      const log = app.logs[TODAY] || {};
+      const cyc = getCycleInfo(TODAY);
+      const wx = weather || { city: app.settings.wxCity, icon: '⛅', text: '曇り', temp: 10, hum: 60, diurnal: 6, pNow: 1013, d6: 0, d24: 0, level: '安定', rank: 0, labels48: [], press48: [], nowRelIdx: 24 };
+
+      const sleepH = log.sleepH != null ? Number(log.sleepH) : null;
+      const bb = log.bb != null ? Number(log.bb) : null;
+      const stress = log.stress != null ? Number(log.stress) : null;
+      const mood = log.mood != null ? Number(log.mood) : 0;
+      const sym = log.sym != null ? Number(log.sym) : 0;
+      const drift = calcWakeDrift(log.wake, app.settings.targetWake);
+      const absDrift = drift != null ? Math.abs(drift) : null;
+      const isLutealLowPress = cyc.isSensitive && wx.rank >= 1;
+
+      let stateKey = 'go';
+      let title = '🟢 GO（リズム良好・前向きに）';
+      let message = '生活リズム・睡眠・気分の波が穏やかに安定しています。予定している朝練ステップやZ1〜Z2ベース走を気持ちよく楽しめます。';
+      let bannerCls = 'bg-sage-light/85 border-sage/40 text-sage-dark';
+
+      // 1. 🟣 過覚醒ブレーキ (COOL DOWN)
+      if (mood >= 2 && ((sleepH != null && sleepH < 6.0) || (stress != null && stress >= 40) || (log.hrv != null && log.hrv < 48))) {
+        stateKey = 'cooldown';
+        title = '🟣 過覚醒ブレーキ (COOL DOWN)';
+        message = '気分がハイになりつつ睡眠不足や自律神経の張りが出ています。高強度は避け、深呼吸・温かい飲み物・早めの就寝で睡眠と静かなリズムを最優先に守りましょう。';
+        bannerCls = 'bg-lavender-light border-lavender/50 text-lavender-dark';
+      } else if (mood >= 2) {
+        stateKey = 'cooldown';
+        title = '🟣 過覚醒ブレーキ (COOL DOWN)';
+        message = '気分が少し高め（+2）のサインです。調子が良く感じてもやりすぎにブレーキをかけ、いつも通りの静かなペースと睡眠時間を守りましょう。';
+        bannerCls = 'bg-lavender-light border-lavender/50 text-lavender-dark';
+      }
+      // 2. 🔴 REST (やさしく休む日)
+      else if ((bb != null && bb < 45) || (sleepH != null && sleepH < 5.5) || mood <= -2 || sym >= 4) {
+        stateKey = 'rest';
+        title = '🔴 REST（やさしく休む日）';
+        message = '心身のエネルギーが低めのサインです。今日は自転車に乗らなくて大丈夫。朝起きてカーテンを開けられただけで100点満点です。ゆっくり休んで回復を優先しましょう。';
+        bannerCls = 'bg-coral-light border-coral/40 text-coral-dark';
+      }
+      // 3. 🟡 MODIFY (軽め・リズム優先)
+      else if ((absDrift != null && absDrift > 45) || isLutealLowPress || sym >= 2 || (bb != null && bb < 65) || (stress != null && stress >= 40) || mood === -1) {
+        stateKey = 'modify';
+        title = '🟡 MODIFY（軽め・リズム優先）';
+        message = '少し疲れやリズムの揺らぎ、または周期×気圧の影響が出ています。今日はZ1の15分ゆる回しや5分ストレッチに留め、生活リズムを整えることを優先しましょう。';
+        bannerCls = 'bg-amberwarm-light border-amberwarm/45 text-amberwarm-dark';
+      }
+
+      // 5-Axis Status Chips
+      const axRhythm = {
+        k: '生活リズム',
+        v: drift != null ? `ズレ ${drift >= 0 ? '+' : ''}${drift}分` : '未入力',
+        cls: (absDrift == null || absDrift <= 30) ? 'bg-sage-light text-sage-dark border-sage/30' : 'bg-amberwarm-light text-amberwarm-dark border-amberwarm/35'
+      };
+      const axAns = {
+        k: '自律神経',
+        v: `HRV ${log.hrv ?? '--'} / RHR ${log.rhr ?? '--'}`,
+        cls: cyc.key === 'luteal' ? 'bg-lavender-light text-lavender-dark border-lavender/30' : 'bg-sage-light text-sage-dark border-sage/30'
+      };
+      const axSleep = {
+        k: '睡眠・回復',
+        v: `${sleepH ?? '--'}h / BB ${bb ?? '--'}`,
+        cls: ((sleepH != null && sleepH < 6) || (bb != null && bb < 50)) ? 'bg-coral-light text-coral-dark border-coral/35' : 'bg-sage-light text-sage-dark border-sage/30'
+      };
+      const axMood = {
+        k: '気分・ブレーキ',
+        v: mood === 0 ? '安定 (0)' : (mood > 0 ? `高め (+${mood})` : `低め (${mood})`),
+        cls: mood >= 2 ? 'bg-lavender-light text-lavender-dark border-lavender/45' : (mood <= -2 ? 'bg-coral-light text-coral-dark border-coral/35' : 'bg-sage-light text-sage-dark border-sage/30')
+      };
+      const axWx = {
+        k: '気圧・天気',
+        v: `${wx.icon} ${wx.level}`,
+        cls: wx.rank >= 1 ? 'bg-amberwarm-light text-amberwarm-dark border-amberwarm/40' : 'bg-calmblue-light text-calmblue-dark border-calmblue/30'
+      };
+
+      return { stateKey, title, message, bannerCls, cyc, wx, log, drift, isLutealLowPress, axes: [axRhythm, axAns, axSleep, axMood, axWx] };
+    }
+
+    // =========================================================================
+    // CLIPBOARD COPY (CHATGPT BRIEFING & 7-DAY DOCTOR SUMMARY)
+    // =========================================================================
+    function copyTextReliable(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (ok) {
+        showToast(msg);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast('コピーに失敗しました', true));
+      } else {
+        showToast('コピーに失敗しました', true);
+      }
+    }
+
+    function copyChatGPTBriefing() {
+      const ev = evaluateToday();
+      const l = ev.log;
+      const daysLeft = Math.max(0, diffDays(TODAY, app.settings.raceDate));
+      const recentActs = (app.icuRides || []).slice(0, 3);
+
+      let md = `あなたは生活リズム（IPSRT観点）・メンタル保護・女性サイクリストのコンディショニングに詳しい優しい専属コーチです。\n`;
+      md += `以下の「Rhythm & Fuji Hill Cockpit (vívoactive 5)」の記録をもとに、責めず・焦らせず、生活リズムの安定と気分の波の保護を最優先にしながら、①今日の現実的な1アクション、②朝練ステップの目安、③睡眠・栄養・メンタル面のやさしいアドバイスを簡潔に教えてください。\n\n`;
+      md += `## 1. 今日の判定 (${TODAY})\n`;
+      md += `- 判定: ${ev.title}\n`;
+      md += `- 気分・エネルギーの波: ${MOOD_LABELS[String(l.mood ?? 0)]}\n`;
+      md += `- 起床/就寝: ${l.wake || '--'} (目標比 ${ev.drift != null ? (ev.drift >= 0 ? '+' : '') + ev.drift + '分' : '--'}) / ${l.bed || '--'}（目標 ${app.settings.targetWake} / ${app.settings.targetBed}）\n`;
+      md += `- IPSRTアンカー達成: ${(l.anchors || []).length}/5 | 今日の朝練ステップ: Step ${l.step ?? 0}\n\n`;
+      md += `## 2. vívoactive 5 & 周期・気象データ\n`;
+      md += `- 睡眠: ${l.sleepH ?? '--'}h | Body Battery: Max ${l.bb ?? '--'} / Min ${l.bbMin ?? '--'} | ストレス平均: ${l.stress ?? '--'}\n`;
+      md += `- 自律神経: HRV ${l.hrv ?? '--'}ms / 安静心拍 ${l.rhr ?? '--'}bpm\n`;
+      md += `- 月経周期: ${ev.cyc.label} (Day ${ev.cyc.day}/${app.settings.cycleLen}) | 体調つらさ: ${l.sym ?? 0}/5 (${(l.tags || []).join('・') || 'なし'})\n`;
+      md += `- 天気・気圧 (${ev.wx.city}): ${ev.wx.text} ${ev.wx.temp}℃ (湿度${ev.wx.hum}%) / ${ev.wx.pNow}hPa (6h: ${ev.wx.d6}hPa, 24h: ${ev.wx.d24}hPa) [${ev.wx.level}]\n`;
+      md += `- メモ: ${l.memo || 'なし'}\n\n`;
+      md += `## 3. 目標レース & 直近ライド\n`;
+      md += `- 目標: ${app.settings.raceName} (${app.settings.raceDate} / あと${daysLeft}日 / 目標: ${app.settings.raceGoal}) | 当日周期予測: ${getCycleInfo(app.settings.raceDate).label}\n`;
+      if (recentActs.length) {
+        recentActs.forEach(a => {
+          const min = Math.round((a.moving_time || 0) / 60);
+          const km = ((a.distance || 0) / 1000).toFixed(1);
+          md += `  - ${(a.start_date_local || '').slice(0, 10)}: ${a.name || 'ライド'} (${min}分 / ${km}km / AvgHR ${a.average_heartrate ? Math.round(a.average_heartrate) : '--'})\n`;
+        });
+      }
+      copyTextReliable(md, 'コピー完了！ChatGPTに貼り付けて相談してください');
+    }
+
+    function copyDoctorSummary() {
+      let txt = `【直近7日間の生活リズム・睡眠・気分サマリー (${addDays(TODAY, -6)} 〜 ${TODAY})】\n`;
+      txt += `※目標起床 ${app.settings.targetWake} / 目標就寝 ${app.settings.targetBed}\n\n`;
+      for (let i = -6; i <= 0; i++) {
+        const dt = addDays(TODAY, i);
+        const l = app.logs[dt];
+        if (!l) {
+          txt += `- ${dt}: 記録なし\n`;
+        } else {
+          const drift = calcWakeDrift(l.wake, app.settings.targetWake);
+          const dStr = drift != null ? `(${drift >= 0 ? '+' : ''}${drift}分)` : '';
+          const tags = (l.tags || []).length ? ` [${l.tags.join('/')}]` : '';
+          txt += `- ${dt}: 起床${l.wake || '--'}${dStr} / 睡眠${l.sleepH ?? '--'}h / 気分${l.mood > 0 ? '+' + l.mood : (l.mood ?? 0)} / BB Max${l.bb ?? '--'}${tags}${l.memo ? ' — ' + l.memo : ''}\n`;
+        }
+      }
+      copyTextReliable(txt, '受診用7日間サマリーをコピーしました');
+    }
+
+    // =========================================================================
+    // RENDER ALL TABS
+    // =========================================================================
+    function renderAll() {
+      const ev = evaluateToday();
+      document.getElementById('demo-banner').classList.toggle('hidden', !app.isDemo);
+      document.getElementById('hdr-icu-status').textContent = app.icuSynced ? '● Intervals同期済' : '● オフライン';
+      document.getElementById('hdr-wx-mini').textContent = `${ev.wx.icon} ${ev.wx.temp}℃ / ${ev.wx.pNow}hPa`;
+
+      renderToday(ev);
+      renderRhythm();
+      renderCycle();
+      renderFujiHill();
+      renderSettings();
+    }
+
+    function renderToday(ev) {
+      document.getElementById('today-date-lbl').textContent = TODAY;
+      document.getElementById('today-phase-pill').textContent = `${ev.cyc.label} Day ${ev.cyc.day}`;
+
+      const banner = document.getElementById('decision-banner');
+      banner.className = `p-4 rounded-2xl border space-y-1.5 transition ${ev.bannerCls}`;
+      document.getElementById('decision-title').textContent = ev.title;
+      document.getElementById('decision-message').textContent = ev.message;
+
+      document.getElementById('five-axis-grid').innerHTML = ev.axes.map(ax => `
+        <div class="p-2.5 rounded-2xl border ${ax.cls}">
+          <div class="text-[10px] font-bold opacity-80">${ax.k}</div>
+          <div class="text-[11px] font-extrabold mt-0.5 truncate tabular-nums">${ax.v}</div>
+        </div>`).join('');
+
+      // Weather Card
+      document.getElementById('wx-city-lbl').textContent = `📍 ${ev.wx.city}`;
+      const lp = document.getElementById('wx-level-pill');
+      lp.textContent = ev.wx.level;
+      lp.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${ev.wx.rank >= 1 ? 'bg-amberwarm-light text-amberwarm-dark border-amberwarm/40' : 'bg-sage-light text-sage-dark border-sage/30'}`;
+      document.getElementById('wx-temp').textContent = `${ev.wx.icon} ${ev.wx.temp}℃`;
+      document.getElementById('wx-hum').textContent = `湿度 ${ev.wx.hum}%`;
+      document.getElementById('wx-press').textContent = `${ev.wx.pNow} hPa`;
+      document.getElementById('wx-delta').textContent = `${ev.wx.d6 >= 0 ? '+' : ''}${ev.wx.d6} / ${ev.wx.d24 >= 0 ? '+' : ''}${ev.wx.d24}`;
+      document.getElementById('wx-diurnal').textContent = `${ev.wx.diurnal} ℃`;
+
+      if (typeof Chart !== 'undefined' && ev.wx.press48 && ev.wx.press48.length) {
+        if (pressureChart) pressureChart.destroy();
+        const nowLinePlugin = {
+          id: 'nowLine',
+          afterDatasetsDraw(chart) {
+            const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+            const xPos = x.getPixelForValue(ev.wx.nowRelIdx ?? 24);
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([4, 3]);
+            ctx.strokeStyle = '#8B7EC8';
+            ctx.lineWidth = 2;
+            ctx.moveTo(xPos, top);
+            ctx.lineTo(xPos, bottom);
+            ctx.stroke();
+            ctx.fillStyle = '#6658A6';
+            ctx.font = 'bold 10px Inter';
+            ctx.fillText('現在', xPos + 4, top + 12);
+            ctx.restore();
+          }
+        };
+        pressureChart = new Chart(document.getElementById('chart-pressure-48h'), {
+          type: 'line',
+          data: {
+            labels: ev.wx.labels48,
+            datasets: [{
+              label: '気圧 (hPa)',
+              data: ev.wx.press48,
+              borderColor: '#5E8AB4',
+              backgroundColor: 'rgba(94,138,180,0.14)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: '#64748B', font: { size: 9 }, maxTicksLimit: 9 }, grid: { color: '#EFECE6' } },
+              y: { ticks: { color: '#5E8AB4', font: { size: 9 } }, grid: { color: '#EFECE6' } }
+            }
+          },
+          plugins: [nowLinePlugin]
+        });
+      }
+
+      const wxAlert = document.getElementById('wx-cycle-alert');
+      if (ev.isLutealLowPress) {
+        wxAlert.textContent = `🌙 周期 × 低気圧 お知らせ：${ev.cyc.label}と気圧低下が重なっています。頭痛・むくみ・だるさが出やすい日なので、無理せず水分・マグネシウム補給と早めの休息を優先しましょう。`;
+        wxAlert.classList.remove('hidden');
+      } else {
+        wxAlert.classList.add('hidden');
+      }
+    }
+
+    function renderRhythm() {
+      document.getElementById('rhy-target-wake').textContent = app.settings.targetWake;
+      document.getElementById('rhy-target-bed').textContent = app.settings.targetBed;
+
+      const todayLog = app.logs[TODAY] || { anchors: [], step: 0 };
+      const done = todayLog.anchors || [];
+      document.getElementById('rhy-anchor-count').textContent = `${done.length} / 5 達成`;
+      document.getElementById('rhy-anchor-bar').style.width = `${Math.round(done.length / 5 * 100)}%`;
+
+      document.getElementById('anchor-checklist').innerHTML = ANCHORS.map(a => {
+        const checked = done.includes(a.id);
+        return `
+          <button onclick="toggleAnchor('${a.id}')" class="w-full p-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition active:scale-[0.99] ${checked ? 'bg-sage-light border-sage/40 text-sage-dark' : 'bg-cream border-[#EAE6DF] text-slate-700'}">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base">${a.icon}</span>
+              <span class="text-xs sm:text-sm font-bold">${a.label}</span>
+            </div>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${checked ? 'bg-sage text-white' : 'bg-white border border-[#DDD7CC] text-transparent'}">✓</span>
+          </button>`;
+      }).join('');
+
+      const praise = document.getElementById('anchor-praise');
+      if (done.length >= 4) praise.textContent = '✨ 素晴らしいリズムです！脳と自律神経がとても安心できる1日になっています。';
+      else if (done.length >= 2) praise.textContent = '🌱 いいペースです。まずは1つ2つできた自分をしっかり褒めてあげてくださいね。';
+      else praise.textContent = '☁️ 今日はまだこれから。まずは「朝日を5分浴びる」だけでも十分100点です。';
+
+      const curStep = todayLog.step != null ? todayLog.step : 0;
+      document.getElementById('ladder-list').innerHTML = LADDER_STEPS.map(s => {
+        const active = curStep === s.step;
+        return `
+          <button onclick="setTodayLadderStep(${s.step})" class="w-full p-3.5 rounded-2xl border text-left transition ${active ? 'bg-sage-light border-sage text-sage-dark ring-1 ring-sage/30' : 'bg-cream border-[#EAE6DF] text-slate-700 hover:bg-white'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold">${s.title}</span>
+              ${active ? '<span class="px-2 py-0.5 rounded-full bg-sage text-white text-[10px] font-bold shrink-0">今日の達成◎</span>' : ''}
+            </div>
+            <p class="text-[11px] opacity-85 mt-1 leading-relaxed">${s.desc}</p>
+          </button>`;
+      }).join('');
+
+      if (typeof Chart !== 'undefined') {
+        const labels = [], sleeps = [], bbs = [], moods = [];
+        for (let i = -6; i <= 0; i++) {
+          const dt = addDays(TODAY, i);
+          const l = app.logs[dt] || {};
+          labels.push(dt.slice(5));
+          sleeps.push(l.sleepH ?? null);
+          bbs.push(l.bb ?? null);
+          moods.push(l.mood != null ? (l.mood + 2) * 20 + 10 : null);
+        }
+        if (rhythmChart) rhythmChart.destroy();
+        rhythmChart = new Chart(document.getElementById('chart-rhythm-7d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: '睡眠 (h)', data: sleeps, backgroundColor: 'rgba(139,126,200,0.35)', borderColor: '#8B7EC8', borderWidth: 1, borderRadius: 6, yAxisID: 'y' },
+              { type: 'line', label: 'Body Battery Max', data: bbs, borderColor: '#5B8A72', backgroundColor: '#5B8A72', borderWidth: 2.5, tension: 0.3, pointRadius: 3.5, yAxisID: 'y1' },
+              { type: 'line', label: '気分 (中央50=安定)', data: moods, borderColor: '#D99B52', borderDash: [4, 3], borderWidth: 2, tension: 0.3, pointRadius: 3, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#475569', font: { size: 10 } } } },
+            scales: {
+              x: { ticks: { color: '#64748B', font: { size: 10 } }, grid: { display: false } },
+              y: { min: 0, max: 12, ticks: { color: '#8B7EC8', font: { size: 10 } }, grid: { color: '#F1EFEA' } },
+              y1: { position: 'right', min: 0, max: 100, ticks: { color: '#5B8A72', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderCycle() {
+      const cyc = getCycleInfo(TODAY);
+      document.getElementById('cyc-current-title').textContent = `${cyc.label}（Day ${cyc.day} / ${app.settings.cycleLen}）`;
+      document.getElementById('cyc-correction-box').textContent = cyc.note;
+
+      document.getElementById('cal-title').textContent = `${calYear}年 ${calMonth + 1}月`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const c = getCycleInfo(iso);
+        const isToday = iso === TODAY;
+        html += `
+          <div class="p-1.5 rounded-xl border text-center ${c.calCls} ${isToday ? 'ring-2 ring-slate-700 font-extrabold' : ''}">
+            <div class="text-xs tabular-nums">${d}</div>
+            <div class="text-[9px] opacity-80">D${c.day}</div>
+          </div>`;
+      }
+      document.getElementById('cal-grid').innerHTML = html;
+    }
+
+    function renderFujiHill() {
+      const s = app.settings;
+      const days = Math.max(0, diffDays(TODAY, s.raceDate));
+      const weeks = Math.floor(days / 7);
+      const raceCyc = getCycleInfo(s.raceDate);
+
+      document.getElementById('fuji-name-lbl').textContent = s.raceName;
+      document.getElementById('fuji-sub-lbl').textContent = `開催予定: ${s.raceDate} ・ 目標: ${s.raceGoal}`;
+      document.getElementById('fuji-days-left').textContent = `あと ${days} 日`;
+      document.getElementById('fuji-weeks-left').textContent = `約 ${weeks} 週間`;
+      document.getElementById('fuji-race-phase').textContent = `${raceCyc.label} (Day ${raceCyc.day})`;
+      document.getElementById('fuji-race-advice').textContent = raceCyc.raceAdvice;
+
+      document.getElementById('fuji-act-source').textContent = app.icuSynced ? 'Intervals.icu ライブ' : 'サンプル表示';
+      const list = app.icuRides || [];
+      document.getElementById('fuji-activities-list').innerHTML = list.length
+        ? list.slice(0, 10).map(a => {
+            const dt = (a.start_date_local || '').slice(5, 10);
+            const mins = Math.round((a.moving_time || 0) / 60);
+            const km = ((a.distance || 0) / 1000).toFixed(1);
+            const hr = a.average_heartrate ? Math.round(a.average_heartrate) : '--';
+            const kj = a.icu_joules ? Math.round(a.icu_joules / 1000) : Math.round(mins * 6);
+            const carbs = Math.max(25, Math.round((kj * 0.55 / 4) * 0.65));
+            const fb = mins >= 45
+              ? 'しっかり有酸素ベースを積めました！補給と早寝で回復を。'
+              : '無理のない積み上げが素晴らしいです。継続がいちばんの力になります🌿';
+            return `
+              <div class="py-3 space-y-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-extrabold text-slate-800 truncate"><span class="text-slate-400 tabular-nums mr-1.5">${dt}</span>${a.name || 'アクティビティ'}</div>
+                  <span class="px-2 py-0.5 rounded-lg bg-amberwarm-light text-amberwarm-dark font-bold text-[10px] shrink-0 tabular-nums">回復糖質目安 ${carbs}g</span>
+                </div>
+                <div class="flex flex-wrap gap-x-3 text-[11px] text-slate-500 tabular-nums">
+                  <span>時間: ${mins}分</span>
+                  <span>距離: ${km}km</span>
+                  <span>平均心拍: ${hr}bpm</span>
+                  <span>消費: ${kj}kJ</span>
+                </div>
+                <p class="text-[11px] text-sage-dark">${fb}</p>
+              </div>`;
+          }).join('')
+        : '<div class="py-4 text-center text-xs text-slate-400">まだアクティビティがありません。設定タブからIntervals.icuを同期すると表示されます。</div>';
+    }
+
+    function renderSettings() {
+      const s = app.settings;
+      document.getElementById('set-icu-id').value = s.icuId || '0';
+      document.getElementById('set-icu-key').value = s.icuKey || '';
+      document.getElementById('set-wake').value = s.targetWake;
+      document.getElementById('set-bed').value = s.targetBed;
+      document.getElementById('set-last-period').value = s.lastPeriod;
+      document.getElementById('set-cycle-len').value = s.cycleLen;
+      document.getElementById('set-period-len').value = s.periodLen;
+      document.getElementById('set-race-name').value = s.raceName;
+      document.getElementById('set-race-date').value = s.raceDate;
+      document.getElementById('set-race-goal').value = s.raceGoal;
+      document.getElementById('set-wx-city').value = s.wxCity;
+      document.getElementById('set-wx-lat').value = s.wxLat;
+      document.getElementById('set-wx-lon').value = s.wxLon;
+
+      document.querySelectorAll('.wxs-btn').forEach(b => {
+        b.className = b.dataset.wxs === s.wxSens
+          ? 'wxs-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-calmblue text-white'
+          : 'wxs-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-500';
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIONS, INTERVALS.ICU SYNC & BACKUP
+    // =========================================================================
+    function previewWakeDrift() {
+      const wake = document.getElementById('in-wake').value;
+      const d = calcWakeDrift(wake, app.settings.targetWake);
+      document.getElementById('in-wake-drift-lbl').textContent = d != null
+        ? `目標とのズレ: ${d >= 0 ? '+' : ''}${d}分`
+        : '目標とのズレ: --';
+    }
+
+    function renderSymTags() {
+      document.getElementById('sym-tags-wrap').innerHTML = SYM_TAGS.map(t => {
+        const on = formTags.includes(t);
+        return `<button type="button" onclick="toggleSymTag('${t}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${on ? 'bg-lavender-light border-lavender text-lavender-dark' : 'bg-cream border-[#DDD7CC] text-slate-500'}">${t}</button>`;
+      }).join('');
+    }
+    function toggleSymTag(t) {
+      formTags = formTags.includes(t) ? formTags.filter(x => x !== t) : [...formTags, t];
+      renderSymTags();
+    }
+    function selectMood(val) {
+      formMood = val;
+      document.getElementById('mood-desc-lbl').textContent = MOOD_LABELS[String(val)];
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        const v = Number(b.dataset.mood);
+        b.className = v === val
+          ? 'mood-btn py-2.5 rounded-xl border-2 border-sage bg-sage-light text-sage-dark text-xs font-extrabold transition'
+          : 'mood-btn py-2.5 rounded-xl border border-[#DDD7CC] bg-cream text-slate-600 text-xs font-bold transition';
+      });
+    }
+    function selectSym(val) {
+      formSym = val;
+      document.getElementById('sym-val-lbl').textContent = `${val} / 5`;
+      document.querySelectorAll('.sym-btn').forEach(b => {
+        const v = Number(b.dataset.sym);
+        b.className = v === val
+          ? 'sym-btn py-2 rounded-xl border-2 border-lavender bg-lavender-light text-lavender-dark text-xs font-extrabold'
+          : 'sym-btn py-2 rounded-xl border border-[#DDD7CC] bg-cream text-slate-600 text-xs font-bold';
+      });
+    }
+
+    function loadMorningLogForm(dt) {
+      document.getElementById('log-date').value = dt;
+      const l = app.logs[dt] || {};
+      document.getElementById('in-wake').value = l.wake || '';
+      document.getElementById('in-bed').value = l.bed || '';
+      document.getElementById('in-sleep-h').value = l.sleepH ?? '';
+      document.getElementById('in-bb').value = l.bb ?? '';
+      document.getElementById('in-bb-min').value = l.bbMin ?? '';
+      document.getElementById('in-stress').value = l.stress ?? '';
+      document.getElementById('in-hrv').value = l.hrv ?? '';
+      document.getElementById('in-rhr').value = l.rhr ?? '';
+      document.getElementById('in-memo').value = l.memo || '';
+      selectMood(l.mood ?? 0);
+      selectSym(l.sym ?? 0);
+      formTags = [...(l.tags || [])];
+      renderSymTags();
+      previewWakeDrift();
+    }
+
+    function saveMorningLog() {
+      const dt = document.getElementById('log-date').value || TODAY;
+      const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
+      const prev = app.logs[dt] || {};
+      app.logs[dt] = {
+        wake: document.getElementById('in-wake').value,
+        bed: document.getElementById('in-bed').value,
+        sleepH: num('in-sleep-h'),
+        bb: num('in-bb'),
+        bbMin: num('in-bb-min'),
+        stress: num('in-stress'),
+        hrv: num('in-hrv'),
+        rhr: num('in-rhr'),
+        mood: formMood,
+        sym: formSym,
+        tags: [...formTags],
+        memo: document.getElementById('in-memo').value.trim(),
+        anchors: prev.anchors || [],
+        step: prev.step ?? 0
+      };
+      app.isDemo = false;
+      saveAppState();
+      renderAll();
+      showToast(`${dt} の朝ログを保存しました🌿`);
+    }
+
+    function toggleAnchor(id) {
+      if (!app.logs[TODAY]) app.logs[TODAY] = { anchors: [], step: 0 };
+      const cur = app.logs[TODAY].anchors || [];
+      app.logs[TODAY].anchors = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
+      saveAppState();
+      renderAll();
+    }
+
+    function setTodayLadderStep(step) {
+      if (!app.logs[TODAY]) app.logs[TODAY] = { anchors: [], step: 0 };
+      app.logs[TODAY].step = step;
+      saveAppState();
+      renderRhythm();
+      showToast(`今日の達成を Step ${step} に記録しました◎`);
+    }
+
+    function recordPeriodStartToday() {
+      app.settings.lastPeriod = TODAY;
+      saveAppState();
+      renderAll();
+      showToast(`本日 (${TODAY}) を生理開始日 (Day 1) に記録しました`);
+    }
+
+    function shiftCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCycle();
+    }
+
+    function saveCoreSettings() {
+      app.settings.targetWake = document.getElementById('set-wake').value || '06:30';
+      app.settings.targetBed = document.getElementById('set-bed').value || '23:00';
+      app.settings.lastPeriod = document.getElementById('set-last-period').value || app.settings.lastPeriod;
+      app.settings.cycleLen = Math.max(21, Math.min(45, parseInt(document.getElementById('set-cycle-len').value, 10) || 28));
+      app.settings.periodLen = Math.max(2, Math.min(10, parseInt(document.getElementById('set-period-len').value, 10) || 5));
+      app.settings.raceName = document.getElementById('set-race-name').value.trim() || '富士ヒルクライム';
+      app.settings.raceDate = document.getElementById('set-race-date').value || '2027-06-06';
+      app.settings.raceGoal = document.getElementById('set-race-goal').value.trim() || '完走';
+      saveAppState();
+      renderAll();
+      showToast('設定を保存しました');
+    }
+
+    function setWxSens(val) {
+      app.settings.wxSens = val;
+      saveAppState();
+      renderAll();
+    }
+
+    async function saveWxSettings() {
+      app.settings.wxCity = document.getElementById('set-wx-city').value.trim() || '白山市';
+      app.settings.wxLat = parseFloat(document.getElementById('set-wx-lat').value) || 36.514;
+      app.settings.wxLon = parseFloat(document.getElementById('set-wx-lon').value) || 136.565;
+      saveAppState();
+      await fetchWeather();
+      renderAll();
+      showToast('気象地点を保存・更新しました');
+    }
+
+    async function saveAndSyncIntervals() {
+      app.settings.icuId = document.getElementById('set-icu-id').value.trim() || '0';
+      app.settings.icuKey = document.getElementById('set-icu-key').value.trim();
+      saveAppState();
+      const box = document.getElementById('icu-status-msg');
+      if (!app.settings.icuKey) {
+        app.icuSynced = false;
+        box.className = 'p-2.5 rounded-xl text-xs bg-amberwarm-light text-amberwarm-dark';
+        box.textContent = 'APIキーが空欄のため、オフラインモードのまま利用します。';
+        box.classList.remove('hidden');
+        renderAll();
+        return;
+      }
+      try {
+        const headers = { Authorization: 'Basic ' + btoa('API_KEY:' + app.settings.icuKey), Accept: 'application/json' };
+        const base = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(app.settings.icuId)}`;
+        const oldest = addDays(TODAY, -13);
+        const [wRes, aRes] = await Promise.all([
+          fetch(`${base}/wellness?oldest=${oldest}&newest=${TODAY}`, { headers }),
+          fetch(`${base}/activities?oldest=${oldest}&newest=${TODAY}`, { headers })
+        ]);
+        if (!wRes.ok || !aRes.ok) throw new Error(`接続できませんでした (Wellness:${wRes.status} / Activities:${aRes.status})`);
+        const wells = await wRes.json();
+        const acts = await aRes.json();
+        (Array.isArray(wells) ? wells : []).forEach(w => {
+          if (!w.id) return;
+          if (!app.logs[w.id]) app.logs[w.id] = { anchors: [], step: 0 };
+          if (w.sleepSecs) app.logs[w.id].sleepH = +(w.sleepSecs / 3600).toFixed(1);
+          if (w.hrv) app.logs[w.id].hrv = Math.round(w.hrv);
+          if (w.restingHR) app.logs[w.id].rhr = Math.round(w.restingHR);
+        });
+        app.icuRides = (Array.isArray(acts) ? acts : [])
+          .filter(a => a.moving_time > 0)
+          .sort((a, b) => (b.start_date_local || '').localeCompare(a.start_date_local || ''));
+        app.icuSynced = true;
+        app.isDemo = false;
+        saveAppState();
+        loadMorningLogForm(TODAY);
+        renderAll();
+        box.className = 'p-2.5 rounded-xl text-xs bg-sage-light text-sage-dark font-bold';
+        box.textContent = `同期成功：ウェルネス ${wells.length}日分・アクティビティ ${app.icuRides.length}件を取得しました。`;
+        box.classList.remove('hidden');
+        showToast('Intervals.icuから同期しました');
+      } catch (err) {
+        app.icuSynced = false;
+        box.className = 'p-2.5 rounded-xl text-xs bg-coral-light text-coral-dark';
+        box.textContent = err.message;
+        box.classList.remove('hidden');
+        showToast('同期に失敗しました', true);
+      }
+    }
+
+    function exportBackupFile() {
+      const blob = new Blob([JSON.stringify(app, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rhythm_cockpit_backup_${TODAY}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('バックアップJSONファイルを保存しました');
+    }
+
+    function importBackupFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.settings || !parsed.logs) throw new Error('invalid');
+          app = parsed;
+          saveAppState();
+          loadMorningLogForm(TODAY);
+          renderAll();
+          showToast('バックアップから復元しました');
+        } catch (_) {
+          showToast('JSONファイルの読み込みに失敗しました', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearDemoData() {
+      app.isDemo = false;
+      app.logs = {};
+      app.icuRides = [];
+      saveAppState();
+      loadMorningLogForm(TODAY);
+      renderAll();
+      showToast('サンプルデータを消去しました🌿');
+    }
+
+    function resetToDemoData() {
+      app = createDemoState();
+      saveAppState();
+      loadMorningLogForm(TODAY);
+      renderAll();
+      showToast('デモデータに戻しました');
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${id}`).classList.remove('hidden');
+      document.querySelectorAll('.desktop-tab').forEach(b => {
+        b.className = b.dataset.tab === id
+          ? 'desktop-tab px-4 py-2.5 text-sm font-bold border-b-2 border-sage text-sage-dark transition'
+          : 'desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition';
+      });
+      document.querySelectorAll('.mobile-tab').forEach(b => {
+        b.className = b.dataset.tab === id
+          ? 'mobile-tab flex flex-col items-center justify-center gap-0.5 text-sage-dark'
+          : 'mobile-tab flex flex-col items-center justify-center gap-0.5 text-slate-400';
+      });
+      if (id === 'rhythm') renderRhythm();
+    }
+
+    async function refreshAllData() {
+      const icon = document.getElementById('icon-refresh');
+      icon.classList.add('animate-spin');
+      await fetchWeather();
+      if (app.settings.icuKey) await saveAndSyncIntervals();
+      else renderAll();
+      setTimeout(() => icon.classList.remove('animate-spin'), 300);
+      showToast('最新の天気・気圧を更新しました');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.className = isErr
+        ? 'px-4 py-3 rounded-2xl bg-coral text-white text-xs font-bold shadow-lg'
+        : 'px-4 py-3 rounded-2xl bg-sage text-white text-xs font-bold shadow-lg';
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadMorningLogForm(TODAY);
+      await fetchWeather();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
