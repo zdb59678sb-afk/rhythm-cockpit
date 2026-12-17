@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Rhythm &amp; Fuji Hill Cockpit (vívoactive 5 Edition)</title>
-
-  <!-- PWA Meta Tags (iPhone Safari Standalone Mode) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Rhythm Cockpit" />
@@ -15,12 +13,9 @@
 
   <style>
     /* =========================================================================
-       1. RESET & STRICT iPhone RESPONSIVE BASE
+       1. BASE & iPhone RESPONSIVE RESET
        ========================================================================= */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     :root {
       --bg: #FAF9F6;
       --card: #FFFFFF;
@@ -43,7 +38,6 @@
       --blue-dark: #35597A;
       --blue-light: #EFF5FA;
     }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -53,33 +47,18 @@
       -webkit-text-size-adjust: 100%;
       background-color: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       font-size: 14px;
       line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
     }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    button, a, input, select, textarea {
-      font-family: inherit;
-    }
-
-    input, select, textarea {
-      font-size: 16px; /* Prevents iOS auto-zoom on focus */
-    }
-
-    @media (min-width: 640px) {
-      input, select, textarea {
-        font-size: 14px;
-      }
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    button, a, input, select, textarea { font-family: inherit; }
+    input, select, textarea { font-size: 16px; }
+    @media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
 
     /* =========================================================================
-       2. COMPACT 2-ROW STICKY HEADER (ZERO VERTICAL WRAPPING)
+       2. COMPACT 2-ROW STICKY HEADER
        ========================================================================= */
     .app-header {
       position: sticky;
@@ -92,13 +71,7 @@
       border-bottom: 1px solid var(--border);
       padding: max(10px, env(safe-area-inset-top)) 12px 10px;
     }
-
-    .header-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
+    .header-inner { max-width: 640px; margin: 0 auto; width: 100%; }
     .header-row-1 {
       display: flex;
       align-items: center;
@@ -106,15 +79,7 @@
       gap: 8px;
       min-width: 0;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .brand-icon {
       width: 28px;
       height: 28px;
@@ -125,24 +90,15 @@
       justify-content: center;
       flex-shrink: 0;
     }
-
     .brand-title {
       font-size: 15px;
       font-weight: 800;
-      color: var(--text);
       margin: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .header-status-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .header-status-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -157,35 +113,26 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
     .btn-icon {
       width: 30px;
       height: 30px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
       cursor: pointer;
-      white-space: nowrap;
       flex-shrink: 0;
       padding: 0;
     }
-
-    .btn-icon:active {
-      transform: scale(0.95);
-    }
-
     .header-row-2 {
       display: grid;
       grid-template-columns: 1fr auto auto;
       gap: 6px;
       margin-top: 8px;
     }
-
     .hdr-btn {
       display: inline-flex;
       align-items: center;
@@ -202,30 +149,13 @@
       flex-shrink: 0;
       border: 1px solid transparent;
     }
-
-    .hdr-btn:active {
-      transform: scale(0.97);
-    }
-
-    .hdr-btn-primary {
-      background: var(--sage);
-      color: #FFFFFF;
-    }
-
-    .hdr-btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .hdr-btn-lavender {
-      background: var(--lavender-light);
-      color: var(--lavender-dark);
-      border-color: rgba(123, 109, 184, 0.3);
-    }
+    .hdr-btn:active, .btn-primary:active, .btn-icon:active { transform: scale(0.97); }
+    .hdr-btn-primary { background: var(--sage); color: #FFFFFF; }
+    .hdr-btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+    .hdr-btn-lavender { background: var(--lavender-light); color: var(--lavender-dark); border-color: rgba(123, 109, 184, 0.3); }
 
     /* =========================================================================
-       3. MAIN CONTAINER & CARDS
+       3. LAYOUT & CARDS
        ========================================================================= */
     .main-wrap {
       max-width: 640px;
@@ -233,17 +163,8 @@
       width: 100%;
       padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
     }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -253,7 +174,6 @@
       width: 100%;
       min-width: 0;
     }
-
     .card-head {
       display: flex;
       align-items: center;
@@ -262,20 +182,8 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin: 0;
-      color: var(--text);
-    }
-
-    .card-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 2px 0 0;
-    }
-
+    .card-title { font-size: 14px; font-weight: 800; margin: 0; }
+    .card-sub { font-size: 11px; color: var(--muted); margin: 2px 0 0; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -286,7 +194,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
+    .hidden { display: none !important; }
     .demo-banner {
       background: var(--lavender-light);
       border: 1px solid rgba(123, 109, 184, 0.3);
@@ -298,67 +206,23 @@
       gap: 8px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: var(--text);
-    }
-
-    .demo-banner.hidden {
-      display: none;
     }
 
     /* =========================================================================
-       4. JUDGMENT BANNER & 5-AXIS CHIPS
+       4. VERDICT & 6-AXIS CHIPS
        ========================================================================= */
-    .verdict-box {
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1px solid transparent;
-      margin-bottom: 10px;
-    }
-
+    .verdict-box { border-radius: 14px; padding: 12px 14px; border: 1px solid transparent; margin-bottom: 10px; }
     .verdict-go { background: var(--sage-light); border-color: rgba(78, 125, 101, 0.35); color: var(--sage-dark); }
     .verdict-modify { background: var(--amber-light); border-color: rgba(201, 138, 62, 0.4); color: var(--amber-dark); }
     .verdict-rest { background: var(--coral-light); border-color: rgba(201, 104, 104, 0.4); color: var(--coral-dark); }
     .verdict-cooldown { background: var(--lavender-light); border-color: rgba(123, 109, 184, 0.45); color: var(--lavender-dark); }
+    .verdict-title { font-size: 15px; font-weight: 800; margin: 0 0 4px; }
+    .verdict-msg { font-size: 12.5px; margin: 0; line-height: 1.55; }
 
-    .verdict-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 4px;
-    }
-
-    .verdict-msg {
-      font-size: 12.5px;
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    .axis-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .axis-chip {
-      border-radius: 12px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      min-width: 0;
-    }
-
-    .axis-k {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.8;
-    }
-
-    .axis-v {
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .axis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .axis-chip { border-radius: 12px; padding: 8px 10px; border: 1px solid var(--border); min-width: 0; }
+    .axis-k { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .axis-v { font-size: 12px; font-weight: 800; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .tone-ok { background: var(--sage-light); border-color: rgba(78, 125, 101, 0.3); color: var(--sage-dark); }
     .tone-warn { background: var(--amber-light); border-color: rgba(201, 138, 62, 0.35); color: var(--amber-dark); }
@@ -366,64 +230,28 @@
     .tone-purple { background: var(--lavender-light); border-color: rgba(123, 109, 184, 0.35); color: var(--lavender-dark); }
     .tone-blue { background: var(--blue-light); border-color: rgba(78, 123, 163, 0.3); color: var(--blue-dark); }
 
+    .gut-feedback-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--sage-light);
+      border: 1px solid rgba(78, 125, 101, 0.35);
+      color: var(--sage-dark);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
     /* =========================================================================
-       5. WEATHER & SVG CHARTS
+       5. WEATHER & INLINE SVG CHARTS
        ========================================================================= */
-    .wx-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .wx-stat {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    .wx-stat-lbl {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .wx-stat-val {
-      font-size: 13.5px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: var(--text);
-    }
-
-    .wx-stat-sub {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .chart-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      width: 100%;
-    }
-
-    .chart-caption {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .svg-chart {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
+    .wx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .wx-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; text-align: center; }
+    .wx-stat-lbl { font-size: 10px; color: var(--muted); }
+    .wx-stat-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+    .wx-stat-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; width: 100%; }
+    .chart-caption { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+    .svg-chart { display: block; width: 100%; height: auto; }
     .alert-box {
       margin-top: 10px;
       padding: 10px 12px;
@@ -435,37 +263,13 @@
       line-height: 1.5;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     /* =========================================================================
-       6. FORMS & INTERACTIVE CONTROLS
+       6. FORMS, MOOD & GUT 3-SECOND CHECK
        ========================================================================= */
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .field-full {
-      grid-column: span 2;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field-full { grid-column: span 2; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); }
     .field input, .field select {
       width: 100%;
       min-width: 0;
@@ -476,19 +280,9 @@
       color: var(--text);
       font-weight: 600;
     }
+    .field-hint { font-size: 10px; color: var(--muted); }
 
-    .field-hint {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 5px;
-      margin-top: 4px;
-    }
-
+    .mood-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
     .mood-btn {
       padding: 8px 2px;
       border-radius: 10px;
@@ -500,104 +294,14 @@
       cursor: pointer;
       text-align: center;
     }
+    .mood-btn span { display: block; font-size: 9px; font-weight: 500; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mood-btn.active { background: var(--sage-light); border: 2px solid var(--sage); color: var(--sage-dark); }
 
-    .mood-btn span {
-      display: block;
-      font-size: 9px;
-      font-weight: 500;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mood-btn.active {
-      background: var(--sage-light);
-      border: 2px solid var(--sage);
-      color: var(--sage-dark);
-    }
-
-    .sym-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 5px;
-      margin-top: 4px;
-    }
-
-    .sym-btn {
-      padding: 8px 0;
-      border-radius: 10px;
-      border: 1px solid #D8D2C7;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sym-btn.active {
-      background: var(--lavender-light);
-      border: 2px solid var(--lavender);
-      color: var(--lavender-dark);
-    }
-
-    .tag-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .tag-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid #D8D2C7;
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tag-btn.active {
-      background: var(--lavender-light);
-      border-color: var(--lavender);
-      color: var(--lavender-dark);
-    }
-
-    .gut-section {
-      margin: 12px 0;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .gut-section-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--sage-dark);
-      margin: 0 0 8px;
-    }
-
-    .gut-row {
-      margin-bottom: 8px;
-    }
-
-    .gut-row-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .gut-opts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
-    }
-
+    .gut-section { margin: 12px 0; padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); }
+    .gut-section-title { font-size: 12px; font-weight: 800; color: var(--sage-dark); margin: 0 0 8px; }
+    .gut-row { margin-bottom: 8px; }
+    .gut-row-lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .gut-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .gut-btn {
       padding: 7px 3px;
       border-radius: 9px;
@@ -612,35 +316,23 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .gut-btn.active-good { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); }
+    .gut-btn.active-fair { background: var(--amber-light); border-color: var(--amber); color: var(--amber-dark); }
+    .gut-btn.active-poor { background: var(--coral-light); border-color: var(--coral); color: var(--coral-dark); }
 
-    .gut-btn.active-good {
-      background: var(--sage-light);
-      border-color: var(--sage);
-      color: var(--sage-dark);
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #D8D2C7;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-
-    .gut-btn.active-fair {
-      background: var(--amber-light);
-      border-color: var(--amber);
-      color: var(--amber-dark);
-    }
-
-    .gut-btn.active-poor {
-      background: var(--coral-light);
-      border-color: var(--coral);
-      color: var(--coral-dark);
-    }
-
-    .gut-feedback-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--sage-light);
-      border: 1px solid rgba(78, 125, 101, 0.35);
-      color: var(--sage-dark);
-      font-size: 12px;
-      line-height: 1.55;
-    }
+    .tag-btn.active { background: var(--lavender-light); border-color: var(--lavender); color: var(--lavender-dark); }
 
     .btn-primary {
       width: 100%;
@@ -654,11 +346,6 @@
       cursor: pointer;
       margin-top: 6px;
     }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
     .btn-outline {
       padding: 8px 12px;
       border-radius: 10px;
@@ -670,7 +357,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .btn-coral {
       padding: 8px 12px;
       border-radius: 10px;
@@ -684,24 +370,10 @@
     }
 
     /* =========================================================================
-       7. RHYTHM ANCHORS, STEP-UP STAIRS & CYCLE CALENDAR
+       7. RHYTHM, LADDER, CYCLE & RIDES
        ========================================================================= */
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--sage);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; margin-bottom: 10px; }
+    .progress-fill { height: 100%; background: var(--sage); border-radius: 999px; transition: width 0.25s ease; }
     .check-item {
       width: 100%;
       display: flex;
@@ -719,13 +391,7 @@
       font-size: 12.5px;
       font-weight: 700;
     }
-
-    .check-item.done {
-      background: var(--sage-light);
-      border-color: rgba(78, 125, 101, 0.4);
-      color: var(--sage-dark);
-    }
-
+    .check-item.done { background: var(--sage-light); border-color: rgba(78, 125, 101, 0.4); color: var(--sage-dark); }
     .check-circle {
       width: 22px;
       height: 22px;
@@ -739,13 +405,7 @@
       color: transparent;
       flex-shrink: 0;
     }
-
-    .check-item.done .check-circle {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #FFFFFF;
-    }
-
+    .check-item.done .check-circle { background: var(--sage); border-color: var(--sage); color: #FFFFFF; }
     .step-item {
       width: 100%;
       padding: 10px 12px;
@@ -756,98 +416,17 @@
       cursor: pointer;
       margin-bottom: 8px;
     }
-
-    .step-item.active {
-      background: var(--sage-light);
-      border: 1.5px solid var(--sage);
-      color: var(--sage-dark);
-    }
-
-    .step-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .step-desc {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 3px 0 0;
-    }
-
-    .cal-weekdays, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .cal-weekdays {
-      text-align: center;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .cal-cell {
-      border-radius: 8px;
-      padding: 5px 2px;
-      text-align: center;
-      border: 1px solid transparent;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .cal-cell small {
-      display: block;
-      font-size: 9px;
-      opacity: 0.85;
-    }
-
-    .cal-cell.today {
-      outline: 2px solid var(--text);
-      outline-offset: -1px;
-    }
-
-    .ride-row {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ride-row:last-child {
-      border-bottom: none;
-    }
-
-    .sens-group {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .sens-btn {
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sens-btn.active {
-      background: var(--blue);
-      color: #FFFFFF;
-    }
+    .step-item.active { background: var(--sage-light); border: 1.5px solid var(--sage); color: var(--sage-dark); }
+    .step-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .step-desc { font-size: 11px; color: var(--muted); margin: 3px 0 0; }
+    .ride-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .ride-row:last-child { border-bottom: none; }
+    .sens-group { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .sens-btn { padding: 5px 12px; border-radius: 8px; border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sens-btn.active { background: var(--blue); color: #FFFFFF; }
 
     /* =========================================================================
-       8. FIXED BOTTOM 5-TAB NAVIGATION BAR (GUARANTEED FIT ON ALL iPhones)
+       8. FIXED BOTTOM 5-TAB NAVIGATION BAR
        ========================================================================= */
     .bottom-nav {
       position: fixed;
@@ -859,9 +438,8 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid #E5E7EB;
     }
-
     .bottom-nav-inner {
       max-width: 640px;
       margin: 0 auto;
@@ -869,7 +447,6 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       padding: 6px 4px max(8px, env(safe-area-inset-bottom));
     }
-
     .nav-btn {
       min-width: 0;
       width: 100%;
@@ -886,21 +463,9 @@
       cursor: pointer;
       color: #94A3B8;
     }
-
-    .nav-btn .nav-ico {
-      font-size: 18px;
-      line-height: 1.1;
-    }
-
-    .nav-btn .nav-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .nav-btn.active {
-      color: var(--sage-dark);
-    }
+    .nav-btn .nav-ico { font-size: 18px; line-height: 1.1; }
+    .nav-btn .nav-lbl { font-size: 10px; font-weight: 700; line-height: 1.1; }
+    .nav-btn.active { color: var(--sage-dark); }
 
     /* =========================================================================
        9. TOAST NOTIFICATION
@@ -924,22 +489,13 @@
       max-width: 90vw;
       text-align: center;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast.err {
-      background: var(--coral-dark);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.err { background: var(--coral-dark); }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================================
-       COMPACT 2-ROW STICKY HEADER
-       ========================================================================= -->
+  <!-- COMPACT 2-ROW STICKY HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-row-1">
@@ -952,8 +508,8 @@
           <h1 class="brand-title">Rhythm &amp; Fuji Hill</h1>
         </div>
         <div class="header-status-group">
-          <span id="hdr-status-pill" class="status-pill">● オフライン</span>
-          <button type="button" class="btn-icon" onclick="refreshAll()" title="最新情報を更新" aria-label="最新情報を更新">🔄</button>
+          <span id="hdr-status-pill" class="status-pill">● 起動中...</span>
+          <button type="button" class="btn-icon" onclick="refreshAll()" title="更新" aria-label="更新">🔄</button>
         </div>
       </div>
 
@@ -965,21 +521,16 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-       MAIN CONTENT (5 TABS)
-       ========================================================================= -->
+  <!-- MAIN 5-TAB CONTAINER -->
   <main class="main-wrap">
 
-    <!-- TAB 1: ⚡ 今日 (Today) -->
+    <!-- TAB 1: ⚡ 今日 -->
     <section id="tab-today" class="tab-panel active">
-
-      <!-- Sample Data Banner -->
       <div id="demo-banner" class="demo-banner hidden">
-        <span>🌱 はじめにイメージしやすいようサンプルデータを表示しています。</span>
+        <span>🌱 はじめにイメージしやすいようサンプルを表示中です。</span>
         <button type="button" class="btn-outline" onclick="clearDemoData()">サンプルを消して始める</button>
       </div>
 
-      <!-- 4-Level Condition Judgment Card -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -994,15 +545,14 @@
           <p id="verdict-msg" class="verdict-msg">--</p>
         </div>
 
-        <div id="five-axis-grid" class="axis-grid"></div>
+        <div id="six-axis-grid" class="axis-grid"></div>
         <div id="gut-feedback-banner" class="gut-feedback-box hidden"></div>
       </div>
 
-      <!-- Weather & 48h Barometric Pressure Card -->
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">🌤 天気・気圧ストレス (Open-Meteo)</h2>
+            <h2 class="card-title">🌤 天気・気圧ストレス</h2>
             <p id="wx-city-lbl" class="card-sub">📍 白山市</p>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
@@ -1031,7 +581,7 @@
         <div class="chart-box">
           <div class="chart-caption">
             <span>48時間 気圧推移（過去24h ◀ 現在 ▶ 先24h）</span>
-            <span style="color:var(--lavender-dark); font-weight:700;">破線＝現在</span>
+            <span id="wx-offline-note" style="color:var(--lavender-dark); font-weight:700;">破線＝現在</span>
           </div>
           <svg id="svg-pressure-48h" class="svg-chart" viewBox="0 0 340 115" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
@@ -1039,7 +589,6 @@
         <div id="wx-cycle-alert" class="alert-box hidden"></div>
       </div>
 
-      <!-- vívoactive 5 Morning 30-Second Log Form -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -1075,17 +624,8 @@
             <label for="in-bb-min">Body Battery Min</label>
             <input type="number" id="in-bb-min" min="0" max="100" placeholder="例: 24" />
           </div>
-          <div class="field">
-            <label for="in-hrv">夜間 HRV (ms)</label>
-            <input type="number" id="in-hrv" min="10" max="200" placeholder="例: 58" />
-          </div>
-          <div class="field">
-            <label for="in-rhr">安静心拍 RHR (bpm)</label>
-            <input type="number" id="in-rhr" min="30" max="120" placeholder="例: 54" />
-          </div>
         </div>
 
-        <!-- Mood (-2 to +2) -->
         <div class="field" style="margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <label>気分・エネルギーの波 (-2 〜 +2)</label>
@@ -1100,27 +640,9 @@
           </div>
         </div>
 
-        <!-- Symptoms (0 to 5) + Tags -->
-        <div class="field" style="margin-bottom:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <label>体調・周期のつらさ (0 〜 5)</label>
-            <span id="sym-lbl" style="font-size:11px; font-weight:700; color:var(--lavender-dark);" class="tabular">0 / 5</span>
-          </div>
-          <div class="sym-grid">
-            <button type="button" class="sym-btn" data-s="0" onclick="setSym(0)">0</button>
-            <button type="button" class="sym-btn" data-s="1" onclick="setSym(1)">1</button>
-            <button type="button" class="sym-btn" data-s="2" onclick="setSym(2)">2</button>
-            <button type="button" class="sym-btn" data-s="3" onclick="setSym(3)">3</button>
-            <button type="button" class="sym-btn" data-s="4" onclick="setSym(4)">4</button>
-            <button type="button" class="sym-btn" data-s="5" onclick="setSym(5)">5</button>
-          </div>
-          <div id="sym-tags-wrap" class="tag-wrap"></div>
-        </div>
-
-        <!-- Gut & Meal 3-Second Check (Tap-Only) -->
+        <!-- 🍽️ 食事・胃腸 3秒チェック -->
         <div class="gut-section">
           <div class="gut-section-title">🍽️ 食事・胃腸 3秒チェック（タップのみ）</div>
-
           <div class="gut-row">
             <div class="gut-row-lbl">1. 朝・昼の栄養バランス</div>
             <div class="gut-opts">
@@ -1129,7 +651,6 @@
               <button type="button" class="gut-btn" data-g="am" data-v="poor" onclick="setGutOpt('am','poor')">✕ 抜き・ほぼなし</button>
             </div>
           </div>
-
           <div class="gut-row">
             <div class="gut-row-lbl">2. 昨夜の量・時間</div>
             <div class="gut-opts">
@@ -1138,7 +659,6 @@
               <button type="button" class="gut-btn" data-g="pm" data-v="poor" onclick="setGutOpt('pm','poor')">✕ 重い・遅い</button>
             </div>
           </div>
-
           <div class="gut-row">
             <div class="gut-row-lbl">3. 今の胃腸（内臓の調子）</div>
             <div class="gut-opts">
@@ -1147,23 +667,22 @@
               <button type="button" class="gut-btn" data-g="gut" data-v="poor" onclick="setGutOpt('gut','poor')">✕ 胃もたれ・不調</button>
             </div>
           </div>
-
           <div class="gut-row" style="margin-bottom:0;">
             <div class="gut-row-lbl">4. 任意タグ（当てはまるものだけ）</div>
-            <div id="gut-tags-wrap" class="tag-wrap" style="margin-top:4px;"></div>
+            <div id="gut-tags-wrap" class="tag-wrap"></div>
           </div>
         </div>
 
         <div class="field" style="margin-bottom:10px;">
           <label for="in-memo">ひとことメモ</label>
-          <input type="text" id="in-memo" placeholder="例: カーテンを開けられた。少し眠いので散歩だけ。" />
+          <input type="text" id="in-memo" placeholder="例: カーテンを開けられた。白湯を飲んでゆっくり。" />
         </div>
 
         <button type="button" class="btn-primary" onclick="saveMorningLog()">今日のログを保存</button>
       </div>
     </section>
 
-    <!-- TAB 2: ⏰ リズム (Rhythm) -->
+    <!-- TAB 2: ⏰ リズム -->
     <section id="tab-rhythm" class="tab-panel">
       <div class="card">
         <div class="card-head">
@@ -1171,7 +690,7 @@
             <h2 class="card-title">🌿 IPSRT リズムアンカー</h2>
             <p class="card-sub">目標：起床 <strong id="rhy-wake-lbl">06:30</strong> / 就寝 <strong id="rhy-bed-lbl">23:00</strong></p>
           </div>
-          <span id="rhy-count-badge" class="badge tone-ok tabular">0 / 5 達成</span>
+          <span id="rhy-count-badge" class="badge tone-ok tabular">0 / 3 達成</span>
         </div>
         <div class="progress-track"><div id="rhy-progress-bar" class="progress-fill" style="width:0%"></div></div>
         <div id="anchor-list"></div>
@@ -1200,68 +719,47 @@
       </div>
     </section>
 
-    <!-- TAB 3: 🌙 周期 (Cycle) -->
+    <!-- TAB 3: 🌙 周期 -->
     <section id="tab-cycle" class="tab-panel">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 id="cyc-title" class="card-title">黄体期 (Day --)</h2>
-            <p class="card-sub">女性バイオリズム自動補正</p>
+            <h2 id="cyc-title" class="card-title">--</h2>
+            <p class="card-sub">5フェーズ自動判定・黄体期自動補正</p>
           </div>
-          <button type="button" class="btn-coral" onclick="recordPeriodToday()">🩸 生理開始日を記録 (Day 1)</button>
+          <button type="button" class="btn-coral" onclick="recordPeriodToday()">🩸 今日が生理開始日 (Day 1)</button>
         </div>
-        <div id="cyc-note-box" style="padding:10px 12px; border-radius:12px; background:var(--lavender-light); border:1px solid rgba(123,109,184,0.3); font-size:12px; line-height:1.55; color:var(--text);"></div>
+        <div id="cyc-note-box" style="padding:10px 12px; border-radius:12px; background:var(--lavender-light); border:1px solid rgba(123,109,184,0.3); font-size:12px; line-height:1.55;"></div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="shiftCalMonth(-1)">◀</button>
-            <strong id="cal-month-lbl" class="tabular">--</strong>
-            <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="shiftCalMonth(1)">▶</button>
-          </div>
-          <div style="display:flex; gap:6px; font-size:10px; font-weight:700; flex-wrap:wrap;">
-            <span style="color:var(--coral-dark);">●月経</span>
-            <span style="color:var(--sage-dark);">●卵胞</span>
-            <span style="color:var(--amber-dark);">●排卵</span>
-            <span style="color:var(--lavender-dark);">●黄体</span>
-          </div>
-        </div>
-        <div class="cal-weekdays">
-          <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
-        </div>
-        <div id="cal-grid" class="cal-grid"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom:10px;">🍀 フェーズ別のやさしいガイド</h2>
+        <h2 class="card-title" style="margin-bottom:10px;">🍀 5フェーズ別のやさしいガイド</h2>
         <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; line-height:1.5;">
           <div class="tone-danger" style="padding:10px 12px; border-radius:12px; border:1px solid rgba(201,104,104,0.3);">
-            <strong>🩸 月経期（Day 1〜5）</strong><br>
-            つらさ優先で休んでOK。赤身肉・あさり・ほうれん草などの鉄分＋ビタミンCと保温を意識しましょう。
+            <strong>🩸 月経期</strong>：つらさ優先で休んでOK。鉄分と温かい食事で胃腸をいたわります。
           </div>
           <div class="tone-ok" style="padding:10px 12px; border-radius:12px; border:1px solid rgba(78,125,101,0.3);">
-            <strong>🌱 卵胞期（Day 6〜排卵前）</strong><br>
-            心身が安定しやすい時期。朝練ステップアップやZ2ベース走を試しやすいですが、やりすぎ（過覚醒）にだけ注意。
+            <strong>🌱 卵胞期</strong>：心身が安定しやすい時期。朝練ステップアップを試しやすいですが腹八分で。
           </div>
           <div class="tone-warn" style="padding:10px 12px; border-radius:12px; border:1px solid rgba(201,138,62,0.3);">
-            <strong>✨ 排卵期（排卵前後）</strong><br>
-            エネルギーが出やすい反面、関節が少し緩みやすい時期。乗り始めは軽いギアで5〜10分ウォームアップを。
+            <strong>✨ 排卵期</strong>：エネルギーが出やすい反面、関節が緩みやすい時期。軽いギアで温めてから。
           </div>
           <div class="tone-purple" style="padding:10px 12px; border-radius:12px; border:1px solid rgba(123,109,184,0.3);">
-            <strong>🌙 黄体期（高温期〜生理前）</strong><br>
-            HRV低下・RHR上昇・むくみ（体重+1〜2kg）は正常な生理反応であり怠けではありません。糖質・水分・マグネシウムをやさしく補給。
+            <strong>🌤 黄体前期</strong>：少しずつ体温が上がり始める時期。睡眠と水分を少し多めに意識します。
+          </div>
+          <div class="tone-purple" style="padding:10px 12px; border-radius:12px; border:1px solid rgba(123,109,184,0.4);">
+            <strong>🌙 黄体後期（生理前）</strong>：眠気・むくみ・胃腸の重さは正常な生理反応であり怠けではありません。マグネシウムと消化に良い糖質をやさしく補います。
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: ⛰️ フジヒル (Fuji Hill) -->
+    <!-- TAB 4: ⛰️ フジヒル -->
     <section id="tab-fujihill" class="tab-panel">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 id="fuji-title" class="card-title">Mt.富士ヒルクライム</h2>
+            <h2 class="card-title">Mt.富士ヒルクライム</h2>
             <p id="fuji-sub" class="card-sub tabular">--</p>
           </div>
           <div style="text-align:right;" class="tabular">
@@ -1291,10 +789,8 @@
       </div>
     </section>
 
-    <!-- TAB 5: ⚙️ 設定 (Settings) -->
+    <!-- TAB 5: ⚙️ 設定 -->
     <section id="tab-settings" class="tab-panel">
-
-      <!-- Intervals.icu Integration -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -1317,7 +813,6 @@
         <div id="icu-sync-msg" class="hidden" style="margin-top:8px; padding:8px 10px; border-radius:10px; font-size:11.5px;"></div>
       </div>
 
-      <!-- Rhythm, Cycle & Race Settings -->
       <div class="card">
         <h2 class="card-title" style="margin-bottom:10px;">🌿 リズム・周期・フジヒル設定</h2>
         <div class="form-grid-2 tabular">
@@ -1353,7 +848,6 @@
         <button type="button" class="btn-primary" onclick="saveCoreSettings()">基本設定を保存</button>
       </div>
 
-      <!-- Weather Settings -->
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">🌤 天気・気圧設定</h2>
@@ -1384,7 +878,6 @@
         <button type="button" class="btn-primary" style="background:var(--blue);" onclick="saveWxSettings()">地点を保存して気象を更新</button>
       </div>
 
-      <!-- Backup & Restore -->
       <div class="card">
         <h2 class="card-title" style="margin-bottom:6px;">💾 データバックアップ・初期化</h2>
         <p class="card-sub" style="margin-bottom:10px;">記録はこの端末のブラウザ内に保存されます。月1回のJSON保存をおすすめします。</p>
@@ -1394,58 +887,44 @@
             📤 JSONインポート
             <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" style="display:none;" />
           </label>
-          <button type="button" id="btn-reset-all" class="btn-coral" onclick="handleResetClick()">全データを初期化</button>
+          <button type="button" id="btn-reset-all" class="btn-coral" onclick="handleResetClick()">データを初期化</button>
         </div>
       </div>
 
-      <!-- Disclaimer -->
       <div class="tone-purple" style="padding:12px; border-radius:14px; border:1px solid rgba(123,109,184,0.3); font-size:11.5px; line-height:1.55;">
         <strong>🌿 ご利用にあたって</strong><br>
         本アプリは生活リズムと体調のセルフケア支援ツールであり、医療機器や診断ツールではありません。つらさが強いときや眠れない日が続くときは、無理をせずかかりつけ医へご相談ください。
       </div>
     </section>
-
   </main>
 
-  <!-- =========================================================================
-       FIXED BOTTOM 5-TAB NAVIGATION BAR
-       ========================================================================= -->
+  <!-- FIXED BOTTOM 5-TAB NAVIGATION -->
   <nav class="bottom-nav" aria-label="メインナビゲーション">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="today" onclick="switchTab('today')">
-        <span class="nav-ico">⚡</span>
-        <span class="nav-lbl">今日</span>
+        <span class="nav-ico">⚡</span><span class="nav-lbl">今日</span>
       </button>
       <button type="button" class="nav-btn" data-tab="rhythm" onclick="switchTab('rhythm')">
-        <span class="nav-ico">⏰</span>
-        <span class="nav-lbl">リズム</span>
+        <span class="nav-ico">⏰</span><span class="nav-lbl">リズム</span>
       </button>
       <button type="button" class="nav-btn" data-tab="cycle" onclick="switchTab('cycle')">
-        <span class="nav-ico">🌙</span>
-        <span class="nav-lbl">周期</span>
+        <span class="nav-ico">🌙</span><span class="nav-lbl">周期</span>
       </button>
       <button type="button" class="nav-btn" data-tab="fujihill" onclick="switchTab('fujihill')">
-        <span class="nav-ico">⛰️</span>
-        <span class="nav-lbl">フジヒル</span>
+        <span class="nav-ico">⛰️</span><span class="nav-lbl">フジヒル</span>
       </button>
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-        <span class="nav-ico">⚙️</span>
-        <span class="nav-lbl">設定</span>
+        <span class="nav-ico">⚙️</span><span class="nav-lbl">設定</span>
       </button>
     </div>
   </nav>
 
-  <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">完了しました</div>
 
-  <!-- =========================================================================
-       VANILLA JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
-       ========================================================================= -->
   <script>
     'use strict';
 
-    const STORE_KEY = 'rhythm_fujihill_va5_v3';
-    const SYM_TAGS = ['頭痛', 'むくみ', '腹痛', 'だるさ', '眠気', '首肩こり'];
+    const STORE_KEY = 'rhythm_fujihill_va5_v4';
     const GUT_TAGS = ['カフェイン遅め', '甘いもの多め', '脂っこい', '水分不足'];
     const GUT_LABELS = {
       am: { good: '◎しっかり', fair: '△軽め・偏り', poor: '✕抜き・ほぼなし' },
@@ -1460,14 +939,12 @@
       '2': '+2: ハイ・過覚醒気味'
     };
     const ANCHORS = [
-      { id: 'wake', icon: '⏰', label: '起床時刻の固定（目標±30分）' },
-      { id: 'light', icon: '☀️', label: '朝の光・カーテンを開ける' },
-      { id: 'breakfast', icon: '🥣', label: '朝食をとる' },
-      { id: 'exercise', icon: '🚲', label: '軽い運動 / 朝練ステップ' },
-      { id: 'sleep_prep', icon: '🌙', label: '就寝準備（1時間前にスマホを置く）' }
+      { id: 'curtain', icon: '☀️', label: 'カーテンを開ける（朝の光を浴びる）' },
+      { id: 'breakfast', icon: '🍙', label: '朝ごはんを一口でも食べる' },
+      { id: 'lights_out', icon: '🌙', label: '決まった時間に消灯・スマホを置く' }
     ];
     const LADDER = [
-      { step: 0, title: 'Step 0：カーテンを開けるだけ', desc: 'これだけで合格◎ まずは朝の光で体内時計をやさしくリセット。' },
+      { step: 0, title: 'Step 0：カーテンを開けるだけ', desc: 'これだけで合格◎ 朝の光で体内時計をやさしくリセット。' },
       { step: 1, title: 'Step 1：ウェアに着替えるだけ', desc: '着替えられたら大成功。そのまま休んでもOKです。' },
       { step: 2, title: 'Step 2：バイクにまたがる / 5分回す', desc: '5分回せたら花丸。脚をほぐすだけで十分です。' },
       { step: 3, title: 'Step 3：15分 Z1 ゆるポタ', desc: '息が弾まないペースで15分。朝の空気を楽しみます。' },
@@ -1476,25 +953,22 @@
     ];
 
     function fmtISO(dt) {
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
     }
     function addDays(iso, delta) {
-      const [y, m, d] = iso.split('-').map(Number);
-      return fmtISO(new Date(y, m - 1, d + delta));
+      const p = String(iso).split('-').map(Number);
+      return fmtISO(new Date(p[0], p[1] - 1, p[2] + delta));
     }
     function diffDays(a, b) {
-      const [y1, m1, d1] = a.split('-').map(Number);
-      const [y2, m2, d2] = b.split('-').map(Number);
-      return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
-    }
-    function timeToMins(t) {
-      if (!t || !t.includes(':')) return null;
-      const [h, m] = t.split(':').map(Number);
-      return h * 60 + m;
+      const p1 = String(a).split('-').map(Number);
+      const p2 = String(b).split('-').map(Number);
+      return Math.round((new Date(p2[0], p2[1] - 1, p2[2]) - new Date(p1[0], p1[1] - 1, p1[2])) / 86400000);
     }
     function wakeDiffMins(actual, target) {
-      const a = timeToMins(actual), t = timeToMins(target);
-      return (a == null || t == null) ? null : (a - t);
+      if (!actual || !target || !actual.includes(':') || !target.includes(':')) return null;
+      const a = actual.split(':').map(Number);
+      const t = target.split(':').map(Number);
+      return (a[0] * 60 + a[1]) - (t[0] * 60 + t[1]);
     }
     function mapWmo(code) {
       if (code === 0) return { icon: '☀️', text: '快晴' };
@@ -1510,17 +984,17 @@
     function createDemoState() {
       const logs = {};
       const samples = [
-        { d: -6, wake: '07:10', bed: '23:35', sleep: 7.0, bbMax: 66, bbMin: 22, stress: 34, hrv: 54, rhr: 55, mood: -1, sym: 2, tags: ['眠気'], mealAM: 'poor', mealPM: 'poor', gut: 'fair', gutTags: ['水分不足'], anchors: ['light', 'breakfast'], step: 0, memo: '少し起きるのが重かった。' },
-        { d: -5, wake: '06:55', bed: '23:20', sleep: 7.3, bbMax: 74, bbMin: 25, stress: 30, hrv: 57, rhr: 54, mood: 0, sym: 1, tags: [], mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 1, memo: '着替えまでできた。' },
-        { d: -4, wake: '06:40', bed: '23:10', sleep: 7.5, bbMax: 82, bbMin: 28, stress: 25, hrv: 60, rhr: 53, mood: 0, sym: 0, tags: [], mealAM: 'good', mealPM: 'good', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast', 'exercise', 'sleep_prep'], step: 3, memo: '15分ゆるポタが気持ちよかった。' },
-        { d: -3, wake: '06:35', bed: '23:05', sleep: 7.6, bbMax: 84, bbMin: 29, stress: 24, hrv: 61, rhr: 53, mood: 0, sym: 0, tags: [], mealAM: 'good', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast', 'sleep_prep'], step: 2, memo: '穏やかに過ごせた。' },
-        { d: -2, wake: '06:50', bed: '23:15', sleep: 7.2, bbMax: 73, bbMin: 24, stress: 31, hrv: 56, rhr: 55, mood: 0, sym: 1, tags: ['むくみ'], mealAM: 'fair', mealPM: 'poor', gut: 'fair', gutTags: ['甘いもの多め'], anchors: ['wake', 'light', 'breakfast', 'exercise'], step: 3, memo: '黄体期で少しむくみあり。' },
-        { d: -1, wake: '06:55', bed: '23:20', sleep: 7.1, bbMax: 71, bbMin: 23, stress: 32, hrv: 55, rhr: 55, mood: 0, sym: 1, tags: ['眠気'], mealAM: 'fair', mealPM: 'fair', gut: 'fair', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 0, memo: '無理せず朝日だけ浴びた。' },
-        { d: 0, wake: '06:45', bed: '23:10', sleep: 7.4, bbMax: 78, bbMin: 26, stress: 28, hrv: 58, rhr: 54, mood: 0, sym: 1, tags: ['眠気'], mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 2, memo: 'カーテンを開けて5分だけ回せた。' }
+        { d: -6, wake: '07:10', bed: '23:35', sleep: 7.0, bbMax: 66, bbMin: 22, stress: 34, mood: -1, mealAM: 'poor', mealPM: 'poor', gut: 'fair', gutTags: ['水分不足'], anchors: ['curtain'], step: 0, memo: '少し起きるのが重かった。' },
+        { d: -5, wake: '06:55', bed: '23:20', sleep: 7.3, bbMax: 74, bbMin: 25, stress: 30, mood: 0, mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['curtain', 'breakfast'], step: 1, memo: '着替えまでできた。' },
+        { d: -4, wake: '06:40', bed: '23:10', sleep: 7.5, bbMax: 82, bbMin: 28, stress: 25, mood: 0, mealAM: 'good', mealPM: 'good', gut: 'good', gutTags: [], anchors: ['curtain', 'breakfast', 'lights_out'], step: 3, memo: '15分ゆるポタが気持ちよかった。' },
+        { d: -3, wake: '06:35', bed: '23:05', sleep: 7.6, bbMax: 84, bbMin: 29, stress: 24, mood: 0, mealAM: 'good', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['curtain', 'breakfast', 'lights_out'], step: 2, memo: '穏やかに過ごせた。' },
+        { d: -2, wake: '06:50', bed: '23:15', sleep: 7.2, bbMax: 73, bbMin: 24, stress: 31, mood: 0, mealAM: 'fair', mealPM: 'poor', gut: 'fair', gutTags: ['甘いもの多め'], anchors: ['curtain', 'breakfast'], step: 3, memo: '黄体期で少しむくみあり。' },
+        { d: -1, wake: '06:55', bed: '23:20', sleep: 7.1, bbMax: 71, bbMin: 23, stress: 32, mood: 0, mealAM: 'fair', mealPM: 'fair', gut: 'fair', gutTags: [], anchors: ['curtain', 'breakfast'], step: 0, memo: '無理せず朝日だけ浴びた。' },
+        { d: 0, wake: '06:45', bed: '23:10', sleep: 7.4, bbMax: 78, bbMin: 26, stress: 28, mood: 0, mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['curtain', 'breakfast'], step: 2, memo: 'カーテンを開けて5分だけ回せた。' }
       ];
       samples.forEach(s => {
         const dt = addDays(TODAY, s.d);
-        const copy = { ...s };
+        const copy = Object.assign({}, s);
         delete copy.d;
         logs[dt] = copy;
       });
@@ -1542,53 +1016,88 @@
           raceDate: '2027-06-06',
           raceGoal: '笑顔で完走 / ブロンズ目標'
         },
-        logs,
+        logs: logs,
         rides: [
-          { start_date_local: `${addDays(TODAY, -4)}T06:50:00`, name: '朝の15分ゆるポタ (Z1)', moving_time: 960, distance: 6800, icu_training_load: 14, icu_joules: 98000 },
-          { start_date_local: `${addDays(TODAY, -2)}T07:10:00`, name: 'Zwift 30分ベース走', moving_time: 1800, distance: 14500, icu_training_load: 32, icu_joules: 215000 }
+          { start_date_local: addDays(TODAY, -4) + 'T06:50:00', name: '朝の15分ゆるポタ (Z1)', moving_time: 960, distance: 6800, icu_training_load: 14, icu_joules: 98000 },
+          { start_date_local: addDays(TODAY, -2) + 'T07:10:00', name: 'Zwift 30分ベース走', moving_time: 1800, distance: 14500, icu_training_load: 32, icu_joules: 215000 }
         ]
       };
     }
 
     function loadState() {
+      const def = createDemoState();
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return createDemoState();
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+        return {
+          isDemo: Boolean(parsed.isDemo),
+          icuSynced: Boolean(parsed.icuSynced),
+          settings: Object.assign({}, def.settings, parsed.settings || {}),
+          logs: (parsed.logs && typeof parsed.logs === 'object') ? parsed.logs : {},
+          rides: Array.isArray(parsed.rides) ? parsed.rides : []
+        };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(app));
+      } catch (e) {}
     }
 
     let app = loadState();
     let weather = null;
     let formMood = 0;
-    let formSym = 0;
-    let formTags = [];
     let formMealAM = 'fair';
     let formMealPM = 'fair';
     let formGut = 'good';
     let formGutTags = [];
-    let calYear = new Date().getFullYear();
-    let calMonth = new Date().getMonth();
     let resetArmed = false;
 
-    function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(app)); } catch (_) {}
+    function createFallbackWeather(city) {
+      const labels48 = [];
+      const press48 = [];
+      const hNow = new Date().getHours();
+      for (let i = -24; i <= 24; i++) {
+        labels48.push(String((hNow + i + 48) % 24).padStart(2, '0') + ':00');
+        press48.push(+(1013.5 - i * 0.05).toFixed(1));
+      }
+      return {
+        offline: true,
+        city: city || '白山市',
+        icon: '⛅',
+        text: 'オフライン表示',
+        temp: '--',
+        hum: '--',
+        diurnal: '--',
+        pNow: 1013.0,
+        d6: 0,
+        d24: 0,
+        level: '安定',
+        rank: 0,
+        labels48: labels48,
+        press48: press48,
+        nowRelIdx: 24
+      };
     }
 
-    // =========================================================================
-    // WEATHER (OPEN-METEO API)
-    // =========================================================================
     async function fetchWeather() {
-      const { wxLat, wxLon, wxCity } = app.settings;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${wxLat}&longitude=${wxLon}&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl&hourly=temperature_2m,pressure_msl&past_days=1&forecast_days=2&timezone=auto`;
+      const s = app.settings;
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(s.wxLat) +
+        '&longitude=' + encodeURIComponent(s.wxLon) +
+        '&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl&hourly=temperature_2m,pressure_msl&past_days=1&forecast_days=2&timezone=auto';
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error('wx');
         const data = await res.json();
-        const times = data.hourly.time || [];
-        const press = data.hourly.pressure_msl || [];
-        const temps = data.hourly.temperature_2m || [];
-        const nowKey = (data.current?.time || '').slice(0, 13);
+        const times = (data.hourly && data.hourly.time) || [];
+        const press = (data.hourly && data.hourly.pressure_msl) || [];
+        const temps = (data.hourly && data.hourly.temperature_2m) || [];
+        const nowKey = ((data.current && data.current.time) || '').slice(0, 13);
         let idx = times.findIndex(t => t.startsWith(nowKey));
         if (idx < 0) idx = Math.min(24, Math.floor(press.length / 2));
 
@@ -1598,48 +1107,53 @@
         const press48 = press.slice(start, end + 1).map(v => +Number(v).toFixed(1));
         const nowRelIdx = idx - start;
 
-        const pNow = +(press[idx] ?? data.current?.pressure_msl ?? 1013).toFixed(1);
-        const p6 = +(press[Math.max(0, idx - 6)] ?? pNow).toFixed(1);
-        const p24 = +(press[Math.max(0, idx - 24)] ?? pNow).toFixed(1);
+        const pNow = +(press[idx] != null ? press[idx] : (data.current && data.current.pressure_msl != null ? data.current.pressure_msl : 1013)).toFixed(1);
+        const p6 = +(press[Math.max(0, idx - 6)] != null ? press[Math.max(0, idx - 6)] : pNow).toFixed(1);
+        const p24 = +(press[Math.max(0, idx - 24)] != null ? press[Math.max(0, idx - 24)] : pNow).toFixed(1);
         const d6 = +(pNow - p6).toFixed(1);
         const d24 = +(pNow - p24).toFixed(1);
-        const wmo = mapWmo(data.current?.weather_code ?? 1);
+        const wmo = mapWmo(data.current && data.current.weather_code != null ? data.current.weather_code : 1);
 
         const todayPrefix = (times[idx] || '').slice(0, 10);
         const todayTemps = temps.filter((_, i) => (times[i] || '').startsWith(todayPrefix));
-        const diurnal = todayTemps.length ? +(Math.max(...todayTemps) - Math.min(...todayTemps)).toFixed(1) : 6.0;
+        const diurnal = todayTemps.length ? +(Math.max.apply(null, todayTemps) - Math.min.apply(null, todayTemps)).toFixed(1) : 6.0;
 
         let level = '安定', rank = 0;
         if (d6 <= -4 || d24 <= -6) { level = '気圧低下・警戒'; rank = 2; }
         else if (d6 <= -2 || d24 <= -4 || diurnal >= 10) { level = 'やや低下・注意'; rank = 1; }
 
         weather = {
-          city: wxCity, icon: wmo.icon, text: wmo.text,
-          temp: +(data.current?.temperature_2m ?? 10).toFixed(1),
-          hum: Math.round(data.current?.relative_humidity_2m ?? 60),
-          diurnal, pNow, d6, d24, level, rank, labels48, press48, nowRelIdx
+          offline: false,
+          city: s.wxCity,
+          icon: wmo.icon,
+          text: wmo.text,
+          temp: +(data.current && data.current.temperature_2m != null ? data.current.temperature_2m : 10).toFixed(1),
+          hum: Math.round(data.current && data.current.relative_humidity_2m != null ? data.current.relative_humidity_2m : 60),
+          diurnal: diurnal,
+          pNow: pNow,
+          d6: d6,
+          d24: d24,
+          level: level,
+          rank: rank,
+          labels48: labels48,
+          press48: press48,
+          nowRelIdx: nowRelIdx
         };
-      } catch (_) {
-        const labels48 = [], press48 = [];
-        const hNow = new Date().getHours();
-        for (let i = -24; i <= 24; i++) {
-          labels48.push(`${String((hNow + i + 48) % 24).padStart(2, '0')}:00`);
-          press48.push(+(1013.5 - i * 0.08).toFixed(1));
-        }
-        weather = {
-          city: wxCity, icon: '⛅', text: '晴れ時々曇り', temp: 9.2, hum: 64, diurnal: 6.4,
-          pNow: 1012.8, d6: -1.2, d24: -2.4, level: '安定', rank: 0, labels48, press48, nowRelIdx: 24
-        };
+      } catch (e) {
+        weather = createFallbackWeather(s.wxCity);
       }
     }
 
     function requestGPSWeather() {
-      if (!navigator.geolocation) return showToast('位置情報に対応していません', true);
+      if (!navigator.geolocation) {
+        showToast('位置情報に対応していません', true);
+        return;
+      }
       showToast('現在地を取得しています...');
       navigator.geolocation.getCurrentPosition(async pos => {
         app.settings.wxLat = +pos.coords.latitude.toFixed(3);
         app.settings.wxLon = +pos.coords.longitude.toFixed(3);
-        app.settings.wxCity = `現在地 (${app.settings.wxLat}, ${app.settings.wxLon})`;
+        app.settings.wxCity = '現在地 (' + app.settings.wxLat + ', ' + app.settings.wxLon + ')';
         saveState();
         await fetchWeather();
         renderAll();
@@ -1648,52 +1162,60 @@
     }
 
     // =========================================================================
-    // CYCLE & 4-LEVEL CONDITION JUDGMENT
+    // 5-PHASE CYCLE DETECTION & 4-LEVEL JUDGMENT
     // =========================================================================
     function getCycleInfo(iso) {
-      const { lastPeriod, cycleLen, periodLen } = app.settings;
-      const diff = diffDays(lastPeriod, iso);
+      const cycleLen = Math.max(21, Math.min(45, Number(app.settings.cycleLen) || 28));
+      const periodLen = Math.max(2, Math.min(10, Number(app.settings.periodLen) || 5));
+      const diff = diffDays(app.settings.lastPeriod || TODAY, iso);
       const day = (((diff % cycleLen) + cycleLen) % cycleLen) + 1;
       const ovDay = Math.max(8, cycleLen - 14);
+      const lateLutealStart = Math.max(ovDay + 5, cycleLen - 6);
 
       if (day <= periodLen) {
         return {
-          day, key: 'menstrual', label: '月経期', sensitive: true, tone: 'tone-danger',
-          note: '月経期は出血やホルモン低下でだるさが出やすい時期。つらさ優先で休んでOKです。鉄分と温かさを意識して過ごしましょう。',
-          raceAdvice: 'レース当日が月経期の予測です。2週間前からの鉄分補給と冷え・鎮痛対策を準備しておくと安心です。'
+          day: day, key: 'menstrual', label: '月経期', sensitive: true, tone: 'tone-danger',
+          note: '月経期はだるさが出やすい時期。つらさ優先で休んでOKです。鉄分と温かい食事で胃腸をいたわりましょう。',
+          raceAdvice: 'レース当日が月経期の予測です。2週間前からの鉄分補給と冷え対策を準備しておくと安心です。'
         };
       }
       if (day < ovDay - 1) {
         return {
-          day, key: 'follicular', label: '卵胞期', sensitive: false, tone: 'tone-ok',
-          note: '卵胞期は心身が安定しやすい時期。朝練ステップアップを試しやすいですが、調子が良い日ほど腹八分で波を守りましょう。',
-          raceAdvice: 'レース当日が卵胞期（比較的安定しやすい時期）の予測です。普段通りのリズムと補給で気持ちよく挑めそうです。'
+          day: day, key: 'follicular', label: '卵胞期', sensitive: false, tone: 'tone-ok',
+          note: '卵胞期は心身が安定しやすい時期。朝練ステップアップを試しやすいですが、やりすぎ（過覚醒）にだけ注意しましょう。',
+          raceAdvice: 'レース当日が卵胞期（安定しやすい時期）の予測です。普段通りのリズムと補給で気持ちよく挑めそうです。'
         };
       }
       if (day <= ovDay + 1) {
         return {
-          day, key: 'ovulation', label: '排卵期', sensitive: false, tone: 'tone-warn',
-          note: '排卵期はエネルギーが出やすい反面、関節が少し緩みやすい時期。乗り始めは軽いギアでゆっくり温めましょう。',
-          raceAdvice: 'レース当日が排卵期前後の予測です。スタート前の動的ウォームアップを丁寧に行いましょう。'
+          day: day, key: 'ovulation', label: '排卵期', sensitive: false, tone: 'tone-warn',
+          note: '排卵期はエネルギーが出やすい反面、関節が少し緩みやすい時期。軽いギアでゆっくり温めてから動きましょう。',
+          raceAdvice: 'レース当日が排卵期前後の予測です。スタート前のウォームアップを丁寧に行いましょう。'
+        };
+      }
+      if (day < lateLutealStart) {
+        return {
+          day: day, key: 'luteal_early', label: '黄体前期', sensitive: false, tone: 'tone-purple',
+          note: '【黄体前期】少しずつ体温が上がり始める時期です。睡眠と水分を少し多めに意識しておくと後半が楽になります。',
+          raceAdvice: 'レース当日が黄体前期の予測です。発汗が増えやすいので水分・電解質をこまめに補給しましょう。'
         };
       }
       return {
-        day, key: 'luteal', label: '黄体期', sensitive: true, tone: 'tone-purple',
-        note: '【黄体期の自動補正ON】この時期のHRV低下・RHR上昇・むくみ（体重+1〜2kg）・強い眠気は正常な生理反応であり、怠けやオーバートレーニングではありません。食事を絞らず、糖質・水分・マグネシウムをやさしく補いましょう。',
-        raceAdvice: 'レース当日が黄体期（高温期）の予測です。発汗が増えやすくむくみも出やすい時期なので、水分・電解質と糖質補給を少し多めに用意すると安心です。'
+        day: day, key: 'luteal_late', label: '黄体後期', sensitive: true, tone: 'tone-purple',
+        note: '【黄体後期の自動補正ON】この時期の眠気・ストレス値上昇・むくみ（体重+1〜2kg）・胃腸の重さは正常な生理反応であり、怠けではありません。食事を絞らず、消化に良い糖質・水分・マグネシウムをやさしく補いましょう。',
+        raceAdvice: 'レース当日が黄体後期（生理前）の予測です。むくみや眠気が出やすいため、前日は早めの就寝と消化に良い糖質補給を心がけると安心です。'
       };
     }
 
     function evaluateToday() {
       const log = app.logs[TODAY] || {};
       const cyc = getCycleInfo(TODAY);
-      const wx = weather || { city: app.settings.wxCity, icon: '⛅', text: '曇り', temp: 10, hum: 60, diurnal: 6, pNow: 1013, d6: 0, d24: 0, level: '安定', rank: 0, labels48: [], press48: [], nowRelIdx: 24 };
+      const wx = weather || createFallbackWeather(app.settings.wxCity);
 
       const sleep = log.sleep != null ? Number(log.sleep) : null;
       const bbMax = log.bbMax != null ? Number(log.bbMax) : null;
       const stress = log.stress != null ? Number(log.stress) : null;
       const mood = log.mood != null ? Number(log.mood) : 0;
-      const sym = log.sym != null ? Number(log.sym) : 0;
       const mealAM = log.mealAM || 'fair';
       const mealPM = log.mealPM || 'fair';
       const gut = log.gut || 'good';
@@ -1707,16 +1229,15 @@
       let title = '🟢 GO（無理なく動ける日）';
       let msg = '生活リズム・睡眠・気分の波が穏やかに安定しています。予定している朝練ステップやZ1〜Z2のベース走を気持ちよく楽しめます。';
 
-      // 🟣 Hyperarousal Brake: short sleep <6h AND elevated mood >= +1
       if ((sleep != null && sleep < 6.0 && mood >= 1) || mood >= 2) {
         vCls = 'verdict-cooldown';
         title = '🟣 過覚醒ブレーキ (COOL DOWN)';
         msg = '睡眠が短め、または気分が高まりやすいサインが出ています。調子が良く感じても高強度は控え、深呼吸・温かい飲み物・早めの就寝で睡眠を最優先に守りましょう。';
-      } else if ((bbMax != null && bbMax < 45) || (sleep != null && sleep < 5.5) || mood <= -2 || sym >= 4) {
+      } else if ((bbMax != null && bbMax < 45) || (sleep != null && sleep < 5.5) || mood <= -2) {
         vCls = 'verdict-rest';
         title = '🔴 REST（回復優先）';
         msg = 'エネルギーが低めのサインです。今日は自転車に乗らなくて大丈夫。朝起きてカーテンを開けられただけで100点です。ゆっくり休んで回復を優先しましょう。';
-      } else if ((absDrift != null && absDrift > 45) || cycleWxOverlap || sensWx || sym >= 2 || (bbMax != null && bbMax < 65) || (stress != null && stress >= 40) || mood === -1 || gutStrain) {
+      } else if ((absDrift != null && absDrift > 45) || cycleWxOverlap || sensWx || (bbMax != null && bbMax < 65) || (stress != null && stress >= 40) || mood === -1 || gutStrain) {
         vCls = 'verdict-modify';
         title = '🟡 MODIFY（ゆるめ調整）';
         msg = gutStrain
@@ -1724,7 +1245,6 @@
           : '少し疲れやリズムの揺らぎ、または周期・気圧の影響が出ています。今日はZ1の15分ゆるポタやストレッチに留め、生活リズムを整えることを優先しましょう。';
       }
 
-      // Gentle Gut-Sleep Feedback Banner
       let gutFeedback = '';
       if (gut === 'poor') {
         gutFeedback = '🍵 胃腸ケアメモ：胃もたれ・不調がある日は、内臓を休ませることが一番の睡眠対策です。まずは白湯や温かいスープから始め、おにぎりやうどんなど消化に優しい糖質でゆっくりエネルギーを補いましょう。';
@@ -1740,69 +1260,58 @@
       const gutTone = gut === 'poor' ? 'tone-danger' : ((mealAM === 'poor' || mealPM === 'poor' || gut === 'fair') ? 'tone-warn' : 'tone-ok');
 
       const axes = [
-        { k: '生活リズム', v: drift != null ? `ズレ ${drift >= 0 ? '+' : ''}${drift}分` : '未入力', cls: (absDrift == null || absDrift <= 30) ? 'tone-ok' : 'tone-warn' },
-        { k: '自律神経/HRV', v: `HRV ${log.hrv ?? '--'} / RHR ${log.rhr ?? '--'}`, cls: cyc.key === 'luteal' ? 'tone-purple' : 'tone-ok' },
-        { k: '気分', v: mood === 0 ? '安定 (0)' : (mood > 0 ? `高め (+${mood})` : `低め (${mood})`), cls: mood >= 2 || (sleep != null && sleep < 6 && mood >= 1) ? 'tone-purple' : (mood <= -2 ? 'tone-danger' : 'tone-ok') },
-        { k: '周期', v: `${cyc.label} Day ${cyc.day}`, cls: cyc.tone },
-        { k: '気圧', v: `${wx.icon} ${wx.pNow}hPa`, cls: wx.rank >= 1 ? 'tone-warn' : 'tone-blue' },
+        { k: '睡眠', v: sleep != null ? sleep + 'h / BB ' + (log.bbMax != null ? log.bbMax : '--') : '未入力', cls: (sleep != null && sleep < 6) ? 'tone-warn' : 'tone-ok' },
+        { k: 'リズム', v: drift != null ? 'ズレ ' + (drift >= 0 ? '+' : '') + drift + '分' : '未入力', cls: (absDrift == null || absDrift <= 30) ? 'tone-ok' : 'tone-warn' },
+        { k: '気分', v: mood === 0 ? '安定 (0)' : (mood > 0 ? '高め (+' + mood + ')' : '低め (' + mood + ')'), cls: (mood >= 2 || (sleep != null && sleep < 6 && mood >= 1)) ? 'tone-purple' : (mood <= -2 ? 'tone-danger' : 'tone-ok') },
+        { k: '周期', v: cyc.label + ' Day ' + cyc.day, cls: cyc.tone },
+        { k: '気圧', v: wx.icon + ' ' + wx.pNow + 'hPa', cls: wx.rank >= 1 ? 'tone-warn' : 'tone-blue' },
         { k: '🍽️ 食事・胃腸', v: gutStatusText, cls: gutTone }
       ];
 
-      return { vCls, title, msg, axes, cyc, wx, log, drift, cycleWxOverlap, gutFeedback };
-    }
-
-      const axes = [
-        { k: '生活リズム', v: drift != null ? `ズレ ${drift >= 0 ? '+' : ''}${drift}分` : '未入力', cls: (absDrift == null || absDrift <= 30) ? 'tone-ok' : 'tone-warn' },
-        { k: '自律神経/HRV', v: `HRV ${log.hrv ?? '--'} / RHR ${log.rhr ?? '--'}`, cls: cyc.key === 'luteal' ? 'tone-purple' : 'tone-ok' },
-        { k: '気分', v: mood === 0 ? '安定 (0)' : (mood > 0 ? `高め (+${mood})` : `低め (${mood})`), cls: mood >= 2 || (sleep != null && sleep < 6 && mood >= 1) ? 'tone-purple' : (mood <= -2 ? 'tone-danger' : 'tone-ok') },
-        { k: '周期', v: `${cyc.label} Day ${cyc.day}`, cls: cyc.tone },
-        { k: '気圧', v: `${wx.icon} ${wx.pNow}hPa (${wx.level})`, cls: wx.rank >= 1 ? 'tone-warn' : 'tone-blue' }
-      ];
-
-      return { vCls, title, msg, axes, cyc, wx, log, drift, cycleWxOverlap };
+      return { vCls: vCls, title: title, msg: msg, axes: axes, cyc: cyc, wx: wx, log: log, drift: drift, cycleWxOverlap: cycleWxOverlap, gutFeedback: gutFeedback };
     }
 
     // =========================================================================
-    // RESPONSIVE SVG CHARTS (NO EXTERNAL LIBRARIES)
+    // INLINE SVG CHARTS
     // =========================================================================
     function renderPressureSVG(wx) {
       const svg = document.getElementById('svg-pressure-48h');
-      if (!wx || !wx.press48 || wx.press48.length < 2) { svg.innerHTML = ''; return; }
+      if (!svg || !wx || !wx.press48 || wx.press48.length < 2) return;
       const vals = wx.press48;
       const W = 340, H = 115, pL = 34, pR = 10, pT = 14, pB = 20;
-      const minV = Math.floor(Math.min(...vals) - 1);
-      const maxV = Math.ceil(Math.max(...vals) + 1);
+      const minV = Math.floor(Math.min.apply(null, vals) - 1);
+      const maxV = Math.ceil(Math.max.apply(null, vals) + 1);
       const range = Math.max(2, maxV - minV);
       const xOf = i => pL + (i / (vals.length - 1)) * (W - pL - pR);
       const yOf = v => pT + (1 - (v - minV) / range) * (H - pT - pB);
 
-      const pts = vals.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
-      const areaPts = `${pL},${H - pB} ${pts} ${xOf(vals.length - 1).toFixed(1)},${H - pB}`;
+      const pts = vals.map((v, i) => xOf(i).toFixed(1) + ',' + yOf(v).toFixed(1)).join(' ');
+      const areaPts = pL + ',' + (H - pB) + ' ' + pts + ' ' + xOf(vals.length - 1).toFixed(1) + ',' + (H - pB);
       const nowX = xOf(Math.min(vals.length - 1, Math.max(0, wx.nowRelIdx))).toFixed(1);
 
-      svg.innerHTML = `
-        <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#E8E4DC" stroke-width="1"/>
-        <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#E8E4DC" stroke-width="1"/>
-        <polygon points="${areaPts}" fill="rgba(78,123,163,0.14)"/>
-        <polyline points="${pts}" fill="none" stroke="#4E7BA3" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="${nowX}" y1="${pT}" x2="${nowX}" y2="${H - pB}" stroke="#7B6DB8" stroke-width="1.8" stroke-dasharray="4 3"/>
-        <text x="${Number(nowX) + 4}" y="${pT + 9}" font-size="9" font-weight="700" fill="#584B91">現在</text>
-        <text x="2" y="${pT + 4}" font-size="8.5" fill="#64748B">${maxV}</text>
-        <text x="2" y="${H - pB}" font-size="8.5" fill="#64748B">${minV}</text>
-        <text x="${pL}" y="${H - 5}" font-size="8.5" fill="#64748B">-24h</text>
-        <text x="${nowX}" y="${H - 5}" font-size="8.5" fill="#584B91" text-anchor="middle">${wx.labels48[wx.nowRelIdx] || '今'}</text>
-        <text x="${W - pR}" y="${H - 5}" font-size="8.5" fill="#64748B" text-anchor="end">+24h</text>
-      `;
+      svg.innerHTML =
+        '<line x1="' + pL + '" y1="' + pT + '" x2="' + (W - pR) + '" y2="' + pT + '" stroke="#E8E4DC" stroke-width="1"/>' +
+        '<line x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '" stroke="#E8E4DC" stroke-width="1"/>' +
+        '<polygon points="' + areaPts + '" fill="rgba(78,123,163,0.14)"/>' +
+        '<polyline points="' + pts + '" fill="none" stroke="#4E7BA3" stroke-width="2" stroke-linejoin="round"/>' +
+        '<line x1="' + nowX + '" y1="' + pT + '" x2="' + nowX + '" y2="' + (H - pB) + '" stroke="#7B6DB8" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+        '<text x="' + (Number(nowX) + 4) + '" y="' + (pT + 9) + '" font-size="9" font-weight="700" fill="#584B91">現在</text>' +
+        '<text x="2" y="' + (pT + 4) + '" font-size="8.5" fill="#64748B">' + maxV + '</text>' +
+        '<text x="2" y="' + (H - pB) + '" font-size="8.5" fill="#64748B">' + minV + '</text>' +
+        '<text x="' + pL + '" y="' + (H - 5) + '" font-size="8.5" fill="#64748B">-24h</text>' +
+        '<text x="' + nowX + '" y="' + (H - 5) + '" font-size="8.5" fill="#584B91" text-anchor="middle">' + (wx.labels48[wx.nowRelIdx] || '今') + '</text>' +
+        '<text x="' + (W - pR) + '" y="' + (H - 5) + '" font-size="8.5" fill="#64748B" text-anchor="end">+24h</text>';
     }
 
     function renderTrend7dSVG() {
       const svg = document.getElementById('svg-trend-7d');
+      if (!svg) return;
       const W = 340, H = 140, pL = 24, pR = 24, pT = 14, pB = 22;
       const days = [];
       for (let i = -6; i <= 0; i++) {
         const dt = addDays(TODAY, i);
         const l = app.logs[dt] || {};
-        days.push({ label: dt.slice(5), sleep: l.sleep ?? null, bb: l.bbMax ?? null, mood: l.mood ?? null });
+        days.push({ label: dt.slice(5), sleep: l.sleep != null ? l.sleep : null, bb: l.bbMax != null ? l.bbMax : null, mood: l.mood != null ? l.mood : null });
       }
       const stepX = (W - pL - pR) / 7;
       const xCenter = i => pL + stepX * i + stepX / 2;
@@ -1810,294 +1319,250 @@
       const yBB = v => pT + (1 - Math.min(100, Math.max(0, v)) / 100) * (H - pT - pB);
       const yMood = m => yBB((m + 2) * 20 + 10);
 
-      let out = `
-        <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#EFECE6" stroke-width="1"/>
-        <line x1="${pL}" y1="${(pT + H - pB) / 2}" x2="${W - pR}" y2="${(pT + H - pB) / 2}" stroke="#EFECE6" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#E8E4DC" stroke-width="1"/>
-      `;
+      let out =
+        '<line x1="' + pL + '" y1="' + pT + '" x2="' + (W - pR) + '" y2="' + pT + '" stroke="#EFECE6" stroke-width="1"/>' +
+        '<line x1="' + pL + '" y1="' + ((pT + H - pB) / 2) + '" x2="' + (W - pR) + '" y2="' + ((pT + H - pB) / 2) + '" stroke="#EFECE6" stroke-width="1" stroke-dasharray="3 3"/>' +
+        '<line x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '" stroke="#E8E4DC" stroke-width="1"/>';
 
-      // Sleep bars
       days.forEach((d, i) => {
         const cx = xCenter(i);
         if (d.sleep != null) {
           const y = ySleep(d.sleep);
-          out += `<rect x="${(cx - 10).toFixed(1)}" y="${y.toFixed(1)}" width="20" height="${(H - pB - y).toFixed(1)}" rx="4" fill="rgba(78,123,163,0.28)"/>`;
+          out += '<rect x="' + (cx - 10).toFixed(1) + '" y="' + y.toFixed(1) + '" width="20" height="' + (H - pB - y).toFixed(1) + '" rx="4" fill="rgba(78,123,163,0.28)"/>';
         }
-        out += `<text x="${cx.toFixed(1)}" y="${H - 6}" font-size="8.5" fill="#64748B" text-anchor="middle">${d.label}</text>`;
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" font-size="8.5" fill="#64748B" text-anchor="middle">' + d.label + '</text>';
       });
 
-      // Body Battery Max line
-      const bbPts = days.map((d, i) => d.bb != null ? `${xCenter(i).toFixed(1)},${yBB(d.bb).toFixed(1)}` : null).filter(Boolean);
+      const bbPts = days.map((d, i) => d.bb != null ? xCenter(i).toFixed(1) + ',' + yBB(d.bb).toFixed(1) : null).filter(Boolean);
       if (bbPts.length >= 2) {
-        out += `<polyline points="${bbPts.join(' ')}" fill="none" stroke="#4E7D65" stroke-width="2.2" stroke-linejoin="round"/>`;
+        out += '<polyline points="' + bbPts.join(' ') + '" fill="none" stroke="#4E7D65" stroke-width="2.2" stroke-linejoin="round"/>';
       }
       days.forEach((d, i) => {
-        if (d.bb != null) out += `<circle cx="${xCenter(i).toFixed(1)}" cy="${yBB(d.bb).toFixed(1)}" r="3" fill="#4E7D65"/>`;
-        if (d.mood != null) out += `<circle cx="${xCenter(i).toFixed(1)}" cy="${yMood(d.mood).toFixed(1)}" r="3.5" fill="#7B6DB8" stroke="#FFFFFF" stroke-width="1"/>`;
+        if (d.bb != null) out += '<circle cx="' + xCenter(i).toFixed(1) + '" cy="' + yBB(d.bb).toFixed(1) + '" r="3" fill="#4E7D65"/>';
+        if (d.mood != null) out += '<circle cx="' + xCenter(i).toFixed(1) + '" cy="' + yMood(d.mood).toFixed(1) + '" r="3.5" fill="#7B6DB8" stroke="#FFFFFF" stroke-width="1"/>';
       });
 
-      out += `<text x="2" y="${pT + 4}" font-size="8" fill="#4E7BA3">12h</text><text x="2" y="${H - pB}" font-size="8" fill="#4E7BA3">0h</text>`;
-      out += `<text x="${W - 2}" y="${pT + 4}" font-size="8" fill="#4E7D65" text-anchor="end">100</text><text x="${W - 2}" y="${H - pB}" font-size="8" fill="#4E7D65" text-anchor="end">0</text>`;
+      out += '<text x="2" y="' + (pT + 4) + '" font-size="8" fill="#4E7BA3">12h</text><text x="2" y="' + (H - pB) + '" font-size="8" fill="#4E7BA3">0h</text>';
+      out += '<text x="' + (W - 2) + '" y="' + (pT + 4) + '" font-size="8" fill="#4E7D65" text-anchor="end">100</text><text x="' + (W - 2) + '" y="' + (H - pB) + '" font-size="8" fill="#4E7D65" text-anchor="end">0</text>';
       svg.innerHTML = out;
     }
 
     // =========================================================================
-    // RENDER ALL TABS
+    // RENDER ALL TABS (WRAPPED IN TRY/CATCH)
     // =========================================================================
     function renderAll() {
-      const ev = evaluateToday();
+      try {
+        const ev = evaluateToday();
+        const pill = document.getElementById('hdr-status-pill');
+        if (app.icuSynced) pill.textContent = '● 同期済';
+        else if (ev.wx.offline) pill.textContent = '● オフライン';
+        else pill.textContent = '● 準備完了';
 
-      // Header status
-      const pill = document.getElementById('hdr-status-pill');
-      pill.textContent = app.icuSynced ? '● 同期済' : '● オフライン';
-      document.getElementById('demo-banner').classList.toggle('hidden', !app.isDemo);
+        document.getElementById('demo-banner').classList.toggle('hidden', !app.isDemo);
 
-      // Tab 1: Today
-      document.getElementById('today-date-lbl').textContent = TODAY;
-      const pBadge = document.getElementById('today-phase-badge');
-      pBadge.textContent = `${ev.cyc.label} Day ${ev.cyc.day}`;
-      pBadge.className = `badge ${ev.cyc.tone}`;
+        // Tab 1: Today
+        document.getElementById('today-date-lbl').textContent = TODAY;
+        const pBadge = document.getElementById('today-phase-badge');
+        pBadge.textContent = ev.cyc.label + ' Day ' + ev.cyc.day;
+        pBadge.className = 'badge ' + ev.cyc.tone;
 
-      const vBox = document.getElementById('verdict-box');
-      vBox.className = `verdict-box ${ev.vCls}`;
-      document.getElementById('verdict-title').textContent = ev.title;
-      document.getElementById('verdict-msg').textContent = ev.msg;
+        const vBox = document.getElementById('verdict-box');
+        vBox.className = 'verdict-box ' + ev.vCls;
+        document.getElementById('verdict-title').textContent = ev.title;
+        document.getElementById('verdict-msg').textContent = ev.msg;
 
-      document.getElementById('five-axis-grid').innerHTML = ev.axes.map(a => `
-        <div class="axis-chip ${a.cls}">
-          <div class="axis-k">${a.k}</div>
-          <div class="axis-v tabular">${a.v}</div>
-        </div>`).join('');
+        document.getElementById('six-axis-grid').innerHTML = ev.axes.map(a =>
+          '<div class="axis-chip ' + a.cls + '"><div class="axis-k">' + a.k + '</div><div class="axis-v tabular">' + a.v + '</div></div>'
+        ).join('');
 
-      const gutBanner = document.getElementById('gut-feedback-banner');
-      if (ev.gutFeedback) {
-        gutBanner.textContent = ev.gutFeedback;
-        gutBanner.classList.remove('hidden');
-      } else {
-        gutBanner.classList.add('hidden');
+        const gutBanner = document.getElementById('gut-feedback-banner');
+        if (ev.gutFeedback) {
+          gutBanner.textContent = ev.gutFeedback;
+          gutBanner.classList.remove('hidden');
+        } else {
+          gutBanner.classList.add('hidden');
+        }
+
+        document.getElementById('wx-city-lbl').textContent = '📍 ' + ev.wx.city;
+        const wxB = document.getElementById('wx-level-badge');
+        wxB.textContent = ev.wx.level;
+        wxB.className = 'badge ' + (ev.wx.rank >= 1 ? 'tone-warn' : 'tone-ok');
+        document.getElementById('wx-temp').textContent = ev.wx.icon + ' ' + ev.wx.temp + (ev.wx.temp === '--' ? '' : '℃');
+        document.getElementById('wx-hum').textContent = '湿度 ' + ev.wx.hum + '%';
+        document.getElementById('wx-press').textContent = ev.wx.pNow + ' hPa';
+        document.getElementById('wx-diurnal').textContent = '日較差 ' + ev.wx.diurnal + (ev.wx.diurnal === '--' ? '' : '℃');
+        document.getElementById('wx-delta').textContent = '6h: ' + (ev.wx.d6 >= 0 ? '+' : '') + ev.wx.d6 + ' hPa / 24h: ' + (ev.wx.d24 >= 0 ? '+' : '') + ev.wx.d24 + ' hPa';
+        document.getElementById('wx-offline-note').textContent = ev.wx.offline ? 'オフライン目安' : '破線＝現在';
+        renderPressureSVG(ev.wx);
+
+        const wxAlert = document.getElementById('wx-cycle-alert');
+        if (ev.cycleWxOverlap) {
+          wxAlert.textContent = '🌙 周期×気圧のお知らせ：' + ev.cyc.label + 'と気圧低下が重なっています。無理せず水分・マグネシウム補給と早めの休息を優先しましょう。';
+          wxAlert.classList.remove('hidden');
+        } else {
+          wxAlert.classList.add('hidden');
+        }
+
+        // Tab 2: Rhythm
+        document.getElementById('rhy-wake-lbl').textContent = app.settings.targetWake;
+        document.getElementById('rhy-bed-lbl').textContent = app.settings.targetBed;
+        const tLog = app.logs[TODAY] || { anchors: [], step: 0 };
+        const done = Array.isArray(tLog.anchors) ? tLog.anchors : [];
+        document.getElementById('rhy-count-badge').textContent = done.length + ' / ' + ANCHORS.length + ' 達成';
+        document.getElementById('rhy-progress-bar').style.width = Math.round(done.length / ANCHORS.length * 100) + '%';
+
+        document.getElementById('anchor-list').innerHTML = ANCHORS.map(a => {
+          const isDone = done.includes(a.id);
+          return '<button type="button" class="check-item ' + (isDone ? 'done' : '') + '" onclick="toggleAnchor(\'' + a.id + '\')">' +
+            '<span>' + a.icon + ' ' + a.label + '</span><span class="check-circle">✓</span></button>';
+        }).join('');
+
+        const curStep = tLog.step != null ? tLog.step : 0;
+        document.getElementById('step-list').innerHTML = LADDER.map(s =>
+          '<button type="button" class="step-item ' + (curStep === s.step ? 'active' : '') + '" onclick="setStep(' + s.step + ')">' +
+          '<div class="step-title"><span>' + s.title + '</span>' + (curStep === s.step ? '<span class="badge" style="background:var(--sage); color:#fff;">達成◎</span>' : '') + '</div>' +
+          '<p class="step-desc">' + s.desc + '</p></button>'
+        ).join('');
+        renderTrend7dSVG();
+
+        // Tab 3: Cycle
+        document.getElementById('cyc-title').textContent = ev.cyc.label + ' (Day ' + ev.cyc.day + ' / ' + app.settings.cycleLen + ')';
+        document.getElementById('cyc-note-box').textContent = ev.cyc.note;
+
+        // Tab 4: Fuji Hill
+        const daysLeft = Math.max(0, diffDays(TODAY, app.settings.raceDate));
+        const raceCyc = getCycleInfo(app.settings.raceDate);
+        document.getElementById('fuji-sub').textContent = '開催日: ' + app.settings.raceDate + ' ・ 目標: ' + app.settings.raceGoal;
+        document.getElementById('fuji-days').textContent = 'あと ' + daysLeft + ' 日';
+        document.getElementById('fuji-weeks').textContent = '約 ' + Math.floor(daysLeft / 7) + ' 週間';
+        document.getElementById('fuji-race-phase').textContent = raceCyc.label + ' (Day ' + raceCyc.day + ')';
+        document.getElementById('fuji-race-advice').textContent = raceCyc.raceAdvice;
+
+        document.getElementById('rides-source-badge').textContent = app.icuSynced ? 'Intervals.icu' : 'サンプル';
+        const rides = Array.isArray(app.rides) ? app.rides : [];
+        document.getElementById('rides-list').innerHTML = rides.length
+          ? rides.slice(0, 10).map(r => {
+              const dt = (r.start_date_local || '').slice(5, 10);
+              const mins = Math.round((r.moving_time || 0) / 60);
+              const km = ((r.distance || 0) / 1000).toFixed(1);
+              const load = r.icu_training_load != null ? Math.round(r.icu_training_load) : '--';
+              const kj = r.icu_joules ? Math.round(r.icu_joules / 1000) : Math.round(mins * 6);
+              const carbs = Math.max(25, Math.round((kj * 0.55 / 4) * 0.65));
+              return '<div class="ride-row tabular">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                '<strong style="font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + dt + ' ' + (r.name || 'ライド') + '</strong>' +
+                '<span class="badge tone-warn">回復糖質 ' + carbs + 'g</span></div>' +
+                '<div style="font-size:11px; color:var(--muted); margin-top:3px;">時間 ' + mins + '分 ・ 距離 ' + km + 'km ・ 負荷 ' + load + '</div></div>';
+            }).join('')
+          : '<p class="card-sub" style="text-align:center; padding:12px 0;">ライド記録がありません。設定タブからIntervals.icuを同期できます。</p>';
+
+        // Tab 5: Settings
+        const s = app.settings;
+        document.getElementById('set-icu-badge').textContent = app.icuSynced ? '同期済' : '未接続';
+        document.getElementById('set-icu-id').value = s.icuId || '';
+        document.getElementById('set-icu-key').value = s.icuKey || '';
+        document.getElementById('set-wake').value = s.targetWake;
+        document.getElementById('set-bed').value = s.targetBed;
+        document.getElementById('set-last-period').value = s.lastPeriod;
+        document.getElementById('set-cycle-len').value = s.cycleLen;
+        document.getElementById('set-period-len').value = s.periodLen;
+        document.getElementById('set-race-date').value = s.raceDate;
+        document.getElementById('set-race-goal').value = s.raceGoal;
+        document.getElementById('set-wx-city').value = s.wxCity;
+        document.getElementById('set-wx-lat').value = s.wxLat;
+        document.getElementById('set-wx-lon').value = s.wxLon;
+        document.querySelectorAll('.sens-btn').forEach(b => b.classList.toggle('active', b.dataset.s === s.wxSens));
+      } catch (e) {
+        showToast('表示更新中にエラーが発生しました', true);
       }
-
-      document.getElementById('wx-city-lbl').textContent = `📍 ${ev.wx.city}`;
-      const wxB = document.getElementById('wx-level-badge');
-      wxB.textContent = ev.wx.level;
-      wxB.className = `badge ${ev.wx.rank >= 1 ? 'tone-warn' : 'tone-ok'}`;
-      document.getElementById('wx-temp').textContent = `${ev.wx.icon} ${ev.wx.temp}℃`;
-      document.getElementById('wx-hum').textContent = `湿度 ${ev.wx.hum}%`;
-      document.getElementById('wx-press').textContent = `${ev.wx.pNow} hPa`;
-      document.getElementById('wx-diurnal').textContent = `日較差 ${ev.wx.diurnal}℃`;
-      document.getElementById('wx-delta').textContent = `6h: ${ev.wx.d6 >= 0 ? '+' : ''}${ev.wx.d6} hPa / 24h: ${ev.wx.d24 >= 0 ? '+' : ''}${ev.wx.d24} hPa`;
-      renderPressureSVG(ev.wx);
-
-      const wxAlert = document.getElementById('wx-cycle-alert');
-      if (ev.cycleWxOverlap) {
-        wxAlert.textContent = `🌙 周期×気圧のお知らせ：${ev.cyc.label}と気圧低下が重なっています。頭痛やむくみが出やすい日なので、無理せず水分・マグネシウム補給と早めの休息を優先しましょう。`;
-        wxAlert.classList.remove('hidden');
-      } else {
-        wxAlert.classList.add('hidden');
-      }
-
-      // Tab 2: Rhythm
-      document.getElementById('rhy-wake-lbl').textContent = app.settings.targetWake;
-      document.getElementById('rhy-bed-lbl').textContent = app.settings.targetBed;
-      const tLog = app.logs[TODAY] || { anchors: [], step: 0 };
-      const done = tLog.anchors || [];
-      document.getElementById('rhy-count-badge').textContent = `${done.length} / 5 達成`;
-      document.getElementById('rhy-progress-bar').style.width = `${Math.round(done.length / 5 * 100)}%`;
-
-      document.getElementById('anchor-list').innerHTML = ANCHORS.map(a => {
-        const isDone = done.includes(a.id);
-        return `
-          <button type="button" class="check-item ${isDone ? 'done' : ''}" onclick="toggleAnchor('${a.id}')">
-            <span>${a.icon} ${a.label}</span>
-            <span class="check-circle">✓</span>
-          </button>`;
-      }).join('');
-
-      const curStep = tLog.step ?? 0;
-      document.getElementById('step-list').innerHTML = LADDER.map(s => `
-        <button type="button" class="step-item ${curStep === s.step ? 'active' : ''}" onclick="setStep(${s.step})">
-          <div class="step-title">
-            <span>${s.title}</span>
-            ${curStep === s.step ? '<span class="badge" style="background:var(--sage); color:#fff;">達成◎</span>' : ''}
-          </div>
-          <p class="step-desc">${s.desc}</p>
-        </button>`).join('');
-      renderTrend7dSVG();
-
-      // Tab 3: Cycle
-      document.getElementById('cyc-title').textContent = `${ev.cyc.label} (Day ${ev.cyc.day} / ${app.settings.cycleLen})`;
-      document.getElementById('cyc-note-box').textContent = ev.cyc.note;
-      renderCycleCalendar();
-
-      // Tab 4: Fuji Hill
-      const daysLeft = Math.max(0, diffDays(TODAY, app.settings.raceDate));
-      const raceCyc = getCycleInfo(app.settings.raceDate);
-      document.getElementById('fuji-sub').textContent = `開催日: ${app.settings.raceDate} ・ 目標: ${app.settings.raceGoal}`;
-      document.getElementById('fuji-days').textContent = `あと ${daysLeft} 日`;
-      document.getElementById('fuji-weeks').textContent = `約 ${Math.floor(daysLeft / 7)} 週間`;
-      document.getElementById('fuji-race-phase').textContent = `${raceCyc.label} (Day ${raceCyc.day})`;
-      document.getElementById('fuji-race-advice').textContent = raceCyc.raceAdvice;
-
-      document.getElementById('rides-source-badge').textContent = app.icuSynced ? 'Intervals.icu' : 'サンプル';
-      const rides = app.rides || [];
-      document.getElementById('rides-list').innerHTML = rides.length
-        ? rides.slice(0, 10).map(r => {
-            const dt = (r.start_date_local || '').slice(5, 10);
-            const mins = Math.round((r.moving_time || 0) / 60);
-            const km = ((r.distance || 0) / 1000).toFixed(1);
-            const load = r.icu_training_load != null ? Math.round(r.icu_training_load) : '--';
-            const kj = r.icu_joules ? Math.round(r.icu_joules / 1000) : Math.round(mins * 6);
-            const carbs = Math.max(25, Math.round((kj * 0.55 / 4) * 0.65));
-            return `
-              <div class="ride-row tabular">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                  <strong style="font-size:12.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${dt} ${r.name || 'ライド'}</strong>
-                  <span class="badge tone-warn">回復糖質 ${carbs}g</span>
-                </div>
-                <div style="font-size:11px; color:var(--muted); margin-top:3px;">
-                  時間 ${mins}分 ・ 距離 ${km}km ・ 負荷 ${load}
-                </div>
-              </div>`;
-          }).join('')
-        : '<p class="card-sub" style="text-align:center; padding:12px 0;">ライド記録がありません。設定タブからIntervals.icuを同期できます。</p>';
-
-      // Tab 5: Settings
-      const s = app.settings;
-      document.getElementById('set-icu-badge').textContent = app.icuSynced ? '同期済' : '未接続';
-      document.getElementById('set-icu-id').value = s.icuId || '';
-      document.getElementById('set-icu-key').value = s.icuKey || '';
-      document.getElementById('set-wake').value = s.targetWake;
-      document.getElementById('set-bed').value = s.targetBed;
-      document.getElementById('set-last-period').value = s.lastPeriod;
-      document.getElementById('set-cycle-len').value = s.cycleLen;
-      document.getElementById('set-period-len').value = s.periodLen;
-      document.getElementById('set-race-date').value = s.raceDate;
-      document.getElementById('set-race-goal').value = s.raceGoal;
-      document.getElementById('set-wx-city').value = s.wxCity;
-      document.getElementById('set-wx-lat').value = s.wxLat;
-      document.getElementById('set-wx-lon').value = s.wxLon;
-      document.querySelectorAll('.sens-btn').forEach(b => b.classList.toggle('active', b.dataset.s === s.wxSens));
-    }
-
-    function renderCycleCalendar() {
-      document.getElementById('cal-month-lbl').textContent = `${calYear}年 ${calMonth + 1}月`;
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
-      let html = '';
-      for (let i = 0; i < firstDay; i++) html += '<div></div>';
-      for (let d = 1; d <= totalDays; d++) {
-        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const c = getCycleInfo(iso);
-        html += `<div class="cal-cell ${c.tone} ${iso === TODAY ? 'today' : ''} tabular">${d}<small>D${c.day}</small></div>`;
-      }
-      document.getElementById('cal-grid').innerHTML = html;
     }
 
     // =========================================================================
-    // FORM & USER ACTIONS
+    // FORM & USER INTERACTIONS
     // =========================================================================
     function updateWakeDiffHint() {
       const d = wakeDiffMins(document.getElementById('in-wake').value, app.settings.targetWake);
-      document.getElementById('wake-diff-hint').textContent = d != null ? `目標とのズレ: ${d >= 0 ? '+' : ''}${d}分` : '目標とのズレ: --';
-    }
-
-    function renderSymTags() {
-      document.getElementById('sym-tags-wrap').innerHTML = SYM_TAGS.map(t => `
-        <button type="button" class="tag-btn ${formTags.includes(t) ? 'active' : ''}" onclick="toggleTag('${t}')">${t}</button>`).join('');
-    }
-    function toggleTag(t) {
-      formTags = formTags.includes(t) ? formTags.filter(x => x !== t) : [...formTags, t];
-      renderSymTags();
+      document.getElementById('wake-diff-hint').textContent = d != null ? '目標とのズレ: ' + (d >= 0 ? '+' : '') + d + '分' : '目標とのズレ: --';
     }
     function setMood(m) {
       formMood = m;
       document.getElementById('mood-lbl').textContent = MOOD_LABELS[String(m)];
       document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === m));
     }
-    function setSym(s) {
-      formSym = s;
-      document.getElementById('sym-lbl').textContent = `${s} / 5`;
-      document.querySelectorAll('.sym-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.s) === s));
-    }
-
     function setGutOpt(group, val) {
       if (group === 'am') formMealAM = val;
       if (group === 'pm') formMealPM = val;
       if (group === 'gut') formGut = val;
-      document.querySelectorAll(`.gut-btn[data-g="${group}"]`).forEach(b => {
+      document.querySelectorAll('.gut-btn[data-g="' + group + '"]').forEach(b => {
         b.classList.remove('active-good', 'active-fair', 'active-poor');
-        if (b.dataset.v === val) b.classList.add(`active-${val}`);
+        if (b.dataset.v === val) b.classList.add('active-' + val);
       });
     }
-
     function renderGutTags() {
-      document.getElementById('gut-tags-wrap').innerHTML = GUT_TAGS.map(t => `
-        <button type="button" class="tag-btn ${formGutTags.includes(t) ? 'active' : ''}" onclick="toggleGutTag('${t}')">${t}</button>`).join('');
+      document.getElementById('gut-tags-wrap').innerHTML = GUT_TAGS.map(t =>
+        '<button type="button" class="tag-btn ' + (formGutTags.includes(t) ? 'active' : '') + '" onclick="toggleGutTag(\'' + t + '\')">' + t + '</button>'
+      ).join('');
     }
-
     function toggleGutTag(t) {
-      formGutTags = formGutTags.includes(t) ? formGutTags.filter(x => x !== t) : [...formGutTags, t];
+      formGutTags = formGutTags.includes(t) ? formGutTags.filter(x => x !== t) : formGutTags.concat([t]);
       renderGutTags();
     }
 
     function loadMorningForm(dt) {
-      document.getElementById('log-date').value = dt;
-      const l = app.logs[dt] || {};
-      document.getElementById('in-wake').value = l.wake || '';
-      document.getElementById('in-bed').value = l.bed || '';
-      document.getElementById('in-sleep').value = l.sleep ?? '';
-      document.getElementById('in-stress').value = l.stress ?? '';
-      document.getElementById('in-bb-max').value = l.bbMax ?? '';
-      document.getElementById('in-bb-min').value = l.bbMin ?? '';
-      document.getElementById('in-hrv').value = l.hrv ?? '';
-      document.getElementById('in-rhr').value = l.rhr ?? '';
-      document.getElementById('in-memo').value = l.memo || '';
-      setMood(l.mood ?? 0);
-      setSym(l.sym ?? 0);
-      formTags = [...(l.tags || [])];
-      renderSymTags();
-      setGutOpt('am', l.mealAM || 'fair');
-      setGutOpt('pm', l.mealPM || 'fair');
-      setGutOpt('gut', l.gut || 'good');
-      formGutTags = [...(l.gutTags || [])];
-      renderGutTags();
-      updateWakeDiffHint();
+      try {
+        document.getElementById('log-date').value = dt;
+        const l = app.logs[dt] || {};
+        document.getElementById('in-wake').value = l.wake || '';
+        document.getElementById('in-bed').value = l.bed || '';
+        document.getElementById('in-sleep').value = l.sleep != null ? l.sleep : '';
+        document.getElementById('in-stress').value = l.stress != null ? l.stress : '';
+        document.getElementById('in-bb-max').value = l.bbMax != null ? l.bbMax : '';
+        document.getElementById('in-bb-min').value = l.bbMin != null ? l.bbMin : '';
+        document.getElementById('in-memo').value = l.memo || '';
+        setMood(l.mood != null ? l.mood : 0);
+        setGutOpt('am', l.mealAM || 'fair');
+        setGutOpt('pm', l.mealPM || 'fair');
+        setGutOpt('gut', l.gut || 'good');
+        formGutTags = Array.isArray(l.gutTags) ? l.gutTags.slice() : [];
+        renderGutTags();
+        updateWakeDiffHint();
+      } catch (e) {}
     }
 
     function saveMorningLog() {
-      const dt = document.getElementById('log-date').value || TODAY;
-      const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
-      const prev = app.logs[dt] || {};
-      app.logs[dt] = {
-        wake: document.getElementById('in-wake').value,
-        bed: document.getElementById('in-bed').value,
-        sleep: num('in-sleep'),
-        stress: num('in-stress'),
-        bbMax: num('in-bb-max'),
-        bbMin: num('in-bb-min'),
-        hrv: num('in-hrv'),
-        rhr: num('in-rhr'),
-        mood: formMood,
-        sym: formSym,
-        tags: [...formTags],
-        mealAM: formMealAM,
-        mealPM: formMealPM,
-        gut: formGut,
-        gutTags: [...formGutTags],
-        memo: document.getElementById('in-memo').value.trim(),
-        anchors: prev.anchors || [],
-        step: prev.step ?? 0
-      };
-      app.isDemo = false;
-      saveState();
-      renderAll();
-      showToast(`${dt} のログを保存しました🌿`);
+      try {
+        const dt = document.getElementById('log-date').value || TODAY;
+        const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
+        const prev = app.logs[dt] || {};
+        app.logs[dt] = {
+          wake: document.getElementById('in-wake').value,
+          bed: document.getElementById('in-bed').value,
+          sleep: num('in-sleep'),
+          stress: num('in-stress'),
+          bbMax: num('in-bb-max'),
+          bbMin: num('in-bb-min'),
+          mood: formMood,
+          mealAM: formMealAM,
+          mealPM: formMealPM,
+          gut: formGut,
+          gutTags: formGutTags.slice(),
+          memo: document.getElementById('in-memo').value.trim(),
+          anchors: Array.isArray(prev.anchors) ? prev.anchors : [],
+          step: prev.step != null ? prev.step : 0
+        };
+        app.isDemo = false;
+        saveState();
+        renderAll();
+        showToast(dt + ' のログを保存しました🌿');
+      } catch (e) {
+        showToast('保存に失敗しました', true);
+      }
     }
 
     function toggleAnchor(id) {
       if (!app.logs[TODAY]) app.logs[TODAY] = { anchors: [], step: 0 };
-      const list = app.logs[TODAY].anchors || [];
-      app.logs[TODAY].anchors = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+      const list = Array.isArray(app.logs[TODAY].anchors) ? app.logs[TODAY].anchors : [];
+      app.logs[TODAY].anchors = list.includes(id) ? list.filter(x => x !== id) : list.concat([id]);
       saveState();
       renderAll();
     }
@@ -2107,21 +1572,14 @@
       app.logs[TODAY].step = step;
       saveState();
       renderAll();
-      showToast(`今日の達成を Step ${step} に記録しました◎`);
+      showToast('今日の達成を Step ' + step + ' に記録しました◎');
     }
 
     function recordPeriodToday() {
       app.settings.lastPeriod = TODAY;
       saveState();
       renderAll();
-      showToast(`本日 (${TODAY}) を Day 1 に記録しました`);
-    }
-
-    function shiftCalMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      renderCycleCalendar();
+      showToast('本日 (' + TODAY + ') を Day 1 に記録しました');
     }
 
     function saveCoreSettings() {
@@ -2164,28 +1622,26 @@
       if (!app.settings.icuKey) {
         app.icuSynced = false;
         box.className = 'tone-warn';
-        box.textContent = 'API Key が未入力のためオフラインのまま動作します。';
+        box.textContent = 'API Key が未入力のため手入力モードで動作します。';
         box.classList.remove('hidden');
         renderAll();
         return;
       }
       try {
         const headers = { Authorization: 'Basic ' + btoa('API_KEY:' + app.settings.icuKey), Accept: 'application/json' };
-        const base = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(app.settings.icuId)}`;
+        const base = 'https://intervals.icu/api/v1/athlete/' + encodeURIComponent(app.settings.icuId);
         const oldest = addDays(TODAY, -13);
         const [wRes, aRes] = await Promise.all([
-          fetch(`${base}/wellness?oldest=${oldest}&newest=${TODAY}`, { headers }),
-          fetch(`${base}/activities?oldest=${oldest}&newest=${TODAY}`, { headers })
+          fetch(base + '/wellness?oldest=' + oldest + '&newest=' + TODAY, { headers: headers }),
+          fetch(base + '/activities?oldest=' + oldest + '&newest=' + TODAY, { headers: headers })
         ]);
-        if (!wRes.ok || !aRes.ok) throw new Error(`同期エラー (W:${wRes.status} / A:${aRes.status})`);
+        if (!wRes.ok || !aRes.ok) throw new Error('同期エラー (W:' + wRes.status + ' / A:' + aRes.status + ')');
         const wells = await wRes.json();
         const acts = await aRes.json();
         (Array.isArray(wells) ? wells : []).forEach(w => {
           if (!w.id) return;
           if (!app.logs[w.id]) app.logs[w.id] = { anchors: [], step: 0 };
           if (w.sleepSecs) app.logs[w.id].sleep = +(w.sleepSecs / 3600).toFixed(1);
-          if (w.hrv) app.logs[w.id].hrv = Math.round(w.hrv);
-          if (w.restingHR) app.logs[w.id].rhr = Math.round(w.restingHR);
         });
         app.rides = (Array.isArray(acts) ? acts : [])
           .filter(a => a.moving_time > 0)
@@ -2196,94 +1652,102 @@
         loadMorningForm(TODAY);
         renderAll();
         box.className = 'tone-ok';
-        box.textContent = `同期成功：ウェルネス ${wells.length}日分・ライド ${app.rides.length}件を取得しました。`;
+        box.textContent = '同期成功：ウェルネス ' + wells.length + '日分・ライド ' + app.rides.length + '件を取得しました。';
         box.classList.remove('hidden');
         showToast('Intervals.icu と同期しました');
       } catch (err) {
         app.icuSynced = false;
         box.className = 'tone-danger';
-        box.textContent = err.message;
+        box.textContent = err.message || '同期に失敗しました';
         box.classList.remove('hidden');
         showToast('同期に失敗しました', true);
       }
     }
 
     // =========================================================================
-    // COPY FUNCTIONS (CHATGPT & 7-DAY SUMMARY)
+    // CHATGPT & DOCTOR SUMMARY COPY
     // =========================================================================
     function copyText(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (_) {}
-      document.body.removeChild(ta);
-      if (ok) showToast(msg);
-      else if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast('コピーに失敗しました', true));
-      else showToast('コピーに失敗しました', true);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { showToast(msg); return; }
+      } catch (e) {}
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast('コピーに失敗しました', true));
+      } else {
+        showToast('コピーに失敗しました', true);
+      }
     }
 
     function copyChatGPTBriefing() {
       const ev = evaluateToday();
       const l = ev.log;
       const daysLeft = Math.max(0, diffDays(TODAY, app.settings.raceDate));
-      let md = `あなたは生活リズム（IPSRT観点）・メンタル保護・女性サイクリストのコンディショニングに詳しい優しい専属コーチです。\n`;
-      md += `以下の記録をもとに、責めず・焦らせず、生活リズムと睡眠の保護を最優先に、今日できる現実的でやさしい1アクションを教えてください。\n\n`;
-      md += `## 今日のコンディション (${TODAY})\n`;
-      md += `- 判定: ${ev.title}\n`;
-      md += `- 起床/就寝: ${l.wake || '--'} (目標比 ${ev.drift != null ? (ev.drift >= 0 ? '+' : '') + ev.drift + '分' : '--'}) / ${l.bed || '--'}\n`;
-      md += `- 睡眠: ${l.sleep ?? '--'}h | Body Battery: Max ${l.bbMax ?? '--'} / Min ${l.bbMin ?? '--'} | ストレス: ${l.stress ?? '--'}\n`;
-      md += `- HRV / RHR: ${l.hrv ?? '--'}ms / ${l.rhr ?? '--'}bpm\n`;
-      md += `- 気分: ${MOOD_LABELS[String(l.mood ?? 0)]} | つらさ: ${l.sym ?? 0}/5 (${(l.tags || []).join('・') || 'なし'})\n`;
-      md += `- 食事・胃腸: 朝昼=${GUT_LABELS.am[l.mealAM || 'fair']} / 夜=${GUT_LABELS.pm[l.mealPM || 'fair']} / 胃腸=${GUT_LABELS.gut[l.gut || 'good']}${(l.gutTags || []).length ? ' [' + l.gutTags.join('・') + ']' : ''}\n`;
-      md += `- 周期: ${ev.cyc.label} (Day ${ev.cyc.day}/${app.settings.cycleLen})\n`;
-      md += `- 天気・気圧 (${ev.wx.city}): ${ev.wx.text} ${ev.wx.temp}℃ / ${ev.wx.pNow}hPa (6h:${ev.wx.d6} / 24h:${ev.wx.d24}) [${ev.wx.level}]\n`;
-      md += `- 富士ヒルまで: あと${daysLeft}日 (${app.settings.raceGoal}) | メモ: ${l.memo || 'なし'}\n`;
+      const latestRide = (app.rides && app.rides[0]) ? ((app.rides[0].start_date_local || '').slice(5, 10) + ' ' + (app.rides[0].name || 'ライド')) : 'なし';
+      let md = 'あなたは生活リズム（IPSRT観点）・メンタル保護・胃腸ケア・女性サイクリストのコンディショニングに詳しい優しい専属コーチです。\n';
+      md += '以下の記録をもとに、責めず・焦らせず、生活リズムと睡眠の保護を最優先に、今日できる現実的でやさしい1アクションを教えてください。\n\n';
+      md += '## 今日のコンディション (' + TODAY + ')\n';
+      md += '- 判定: ' + ev.title + '\n';
+      md += '- 起床/就寝: ' + (l.wake || '--') + ' (目標比 ' + (ev.drift != null ? (ev.drift >= 0 ? '+' : '') + ev.drift + '分' : '--') + ') / ' + (l.bed || '--') + '\n';
+      md += '- 睡眠: ' + (l.sleep != null ? l.sleep : '--') + 'h | Body Battery: Max ' + (l.bbMax != null ? l.bbMax : '--') + ' / Min ' + (l.bbMin != null ? l.bbMin : '--') + ' | ストレス: ' + (l.stress != null ? l.stress : '--') + '\n';
+      md += '- 気分: ' + MOOD_LABELS[String(l.mood != null ? l.mood : 0)] + '\n';
+      md += '- 食事・胃腸: 朝昼=' + GUT_LABELS.am[l.mealAM || 'fair'] + ' / 夜=' + GUT_LABELS.pm[l.mealPM || 'fair'] + ' / 胃腸=' + GUT_LABELS.gut[l.gut || 'good'] + ((l.gutTags && l.gutTags.length) ? ' [' + l.gutTags.join('・') + ']' : '') + '\n';
+      md += '- 周期: ' + ev.cyc.label + ' (Day ' + ev.cyc.day + '/' + app.settings.cycleLen + ')\n';
+      md += '- 天気・気圧 (' + ev.wx.city + '): ' + ev.wx.text + ' ' + ev.wx.temp + '℃ / ' + ev.wx.pNow + 'hPa (6h:' + ev.wx.d6 + ' / 24h:' + ev.wx.d24 + ') [' + ev.wx.level + ']\n';
+      md += '- 直近ライド: ' + latestRide + ' | 富士ヒルまで: あと' + daysLeft + '日 (' + app.settings.raceGoal + ')\n';
+      md += '- メモ: ' + (l.memo || 'なし') + '\n';
       copyText(md, 'コピー完了！ChatGPTに貼り付けてください');
     }
 
     function copyDoctorSummary() {
-      let txt = `【直近7日間の生活リズム・睡眠・気分・胃腸サマリー (${addDays(TODAY, -6)} 〜 ${TODAY})】\n`;
+      let txt = '【直近7日間の生活リズム・睡眠・気分・胃腸サマリー (' + addDays(TODAY, -6) + ' 〜 ' + TODAY + ')】\n';
       for (let i = -6; i <= 0; i++) {
         const dt = addDays(TODAY, i);
         const l = app.logs[dt];
         if (!l) {
-          txt += `- ${dt}: 記録なし\n`;
+          txt += '- ' + dt + ': 記録なし\n';
         } else {
           const d = wakeDiffMins(l.wake, app.settings.targetWake);
-          const dStr = d != null ? `(${d >= 0 ? '+' : ''}${d}分)` : '';
-          const tags = (l.tags || []).length ? ` [${l.tags.join('/')}]` : '';
-          const gutStr = ` / 食事(朝昼:${GUT_LABELS.am[l.mealAM || 'fair']} 夜:${GUT_LABELS.pm[l.mealPM || 'fair']} 胃腸:${GUT_LABELS.gut[l.gut || 'good']})`;
-          txt += `- ${dt}: 起床${l.wake || '--'}${dStr} / 睡眠${l.sleep ?? '--'}h / 気分${l.mood > 0 ? '+' + l.mood : (l.mood ?? 0)} / BB ${l.bbMax ?? '--'}${gutStr}${tags}${l.memo ? ' — ' + l.memo : ''}\n`;
+          const dStr = d != null ? '(' + (d >= 0 ? '+' : '') + d + '分)' : '';
+          const gutStr = ' / 食事(朝昼:' + GUT_LABELS.am[l.mealAM || 'fair'] + ' 夜:' + GUT_LABELS.pm[l.mealPM || 'fair'] + ' 胃腸:' + GUT_LABELS.gut[l.gut || 'good'] + ')';
+          txt += '- ' + dt + ': 起床' + (l.wake || '--') + dStr + ' / 睡眠' + (l.sleep != null ? l.sleep : '--') + 'h / 気分' + (l.mood > 0 ? '+' + l.mood : (l.mood != null ? l.mood : 0)) + ' / BB ' + (l.bbMax != null ? l.bbMax : '--') + gutStr + (l.memo ? ' — ' + l.memo : '') + '\n';
         }
       }
       copyText(txt, '受診用7日間サマリーをコピーしました');
     }
 
     // =========================================================================
-    // BACKUP, RESET, TABS & TOAST
+    // BACKUP, RESET, TABS & INIT
     // =========================================================================
     function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(app, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rhythm_cockpit_backup_${TODAY}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('バックアップJSONを保存しました');
+      try {
+        const blob = new Blob([JSON.stringify(app, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'rhythm_cockpit_backup_' + TODAY + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('バックアップJSONを保存しました');
+      } catch (e) {
+        showToast('エクスポートに失敗しました', true);
+      }
     }
 
     function importBackupJSON(e) {
-      const file = e.target.files?.[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
@@ -2295,7 +1759,7 @@
           loadMorningForm(TODAY);
           renderAll();
           showToast('バックアップから復元しました');
-        } catch (_) {
+        } catch (err) {
           showToast('JSONファイルの形式が正しくありません', true);
         }
       };
@@ -2317,22 +1781,22 @@
       if (!resetArmed) {
         resetArmed = true;
         btn.textContent = 'もう一度押すと初期化します';
-        setTimeout(() => { resetArmed = false; btn.textContent = '全データを初期化'; }, 4000);
+        setTimeout(() => { resetArmed = false; btn.textContent = 'データを初期化'; }, 4000);
         return;
       }
-      localStorage.removeItem(STORE_KEY);
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
       app = createDemoState();
       resetArmed = false;
-      btn.textContent = '全データを初期化';
+      btn.textContent = 'データを初期化';
       loadMorningForm(TODAY);
       renderAll();
       showToast('全データを初期化しました');
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
       if (tabId === 'rhythm') renderTrend7dSVG();
     }
 
@@ -2344,18 +1808,24 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, isErr = false) {
+    function showToast(msg, isErr) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
-      el.className = `toast show ${isErr ? 'err' : ''}`;
+      el.className = 'toast show' + (isErr ? ' err' : '');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2500);
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      loadMorningForm(TODAY);
-      await fetchWeather();
-      renderAll();
+      try {
+        loadMorningForm(TODAY);
+        renderAll();
+        await fetchWeather();
+        renderAll();
+      } catch (e) {
+        showToast('初期化時にエラーが発生しました', true);
+      }
     });
   </script>
 </body>
