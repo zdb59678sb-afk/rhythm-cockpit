@@ -345,10 +345,6 @@
       min-width: 0;
     }
 
-    .axis-chip:last-child {
-      grid-column: span 2;
-    }
-
     .axis-k {
       font-size: 10px;
       font-weight: 700;
@@ -568,6 +564,82 @@
       background: var(--lavender-light);
       border-color: var(--lavender);
       color: var(--lavender-dark);
+    }
+
+    .gut-section {
+      margin: 12px 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .gut-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      margin: 0 0 8px;
+    }
+
+    .gut-row {
+      margin-bottom: 8px;
+    }
+
+    .gut-row-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .gut-opts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .gut-btn {
+      padding: 7px 3px;
+      border-radius: 9px;
+      border: 1px solid #D8D2C7;
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gut-btn.active-good {
+      background: var(--sage-light);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .gut-btn.active-fair {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .gut-btn.active-poor {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+    }
+
+    .gut-feedback-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--sage-light);
+      border: 1px solid rgba(78, 125, 101, 0.35);
+      color: var(--sage-dark);
+      font-size: 12px;
+      line-height: 1.55;
     }
 
     .btn-primary {
@@ -923,6 +995,7 @@
         </div>
 
         <div id="five-axis-grid" class="axis-grid"></div>
+        <div id="gut-feedback-banner" class="gut-feedback-box hidden"></div>
       </div>
 
       <!-- Weather & 48h Barometric Pressure Card -->
@@ -1042,6 +1115,43 @@
             <button type="button" class="sym-btn" data-s="5" onclick="setSym(5)">5</button>
           </div>
           <div id="sym-tags-wrap" class="tag-wrap"></div>
+        </div>
+
+        <!-- Gut & Meal 3-Second Check (Tap-Only) -->
+        <div class="gut-section">
+          <div class="gut-section-title">🍽️ 食事・胃腸 3秒チェック（タップのみ）</div>
+
+          <div class="gut-row">
+            <div class="gut-row-lbl">1. 朝・昼の栄養バランス</div>
+            <div class="gut-opts">
+              <button type="button" class="gut-btn" data-g="am" data-v="good" onclick="setGutOpt('am','good')">◎ しっかり</button>
+              <button type="button" class="gut-btn" data-g="am" data-v="fair" onclick="setGutOpt('am','fair')">△ 軽め・偏り</button>
+              <button type="button" class="gut-btn" data-g="am" data-v="poor" onclick="setGutOpt('am','poor')">✕ 抜き・ほぼなし</button>
+            </div>
+          </div>
+
+          <div class="gut-row">
+            <div class="gut-row-lbl">2. 昨夜の量・時間</div>
+            <div class="gut-opts">
+              <button type="button" class="gut-btn" data-g="pm" data-v="good" onclick="setGutOpt('pm','good')">◎ 軽め・早め</button>
+              <button type="button" class="gut-btn" data-g="pm" data-v="fair" onclick="setGutOpt('pm','fair')">△ 普通</button>
+              <button type="button" class="gut-btn" data-g="pm" data-v="poor" onclick="setGutOpt('pm','poor')">✕ 重い・遅い</button>
+            </div>
+          </div>
+
+          <div class="gut-row">
+            <div class="gut-row-lbl">3. 今の胃腸（内臓の調子）</div>
+            <div class="gut-opts">
+              <button type="button" class="gut-btn" data-g="gut" data-v="good" onclick="setGutOpt('gut','good')">◎ スッキリ</button>
+              <button type="button" class="gut-btn" data-g="gut" data-v="fair" onclick="setGutOpt('gut','fair')">△ 少し重い</button>
+              <button type="button" class="gut-btn" data-g="gut" data-v="poor" onclick="setGutOpt('gut','poor')">✕ 胃もたれ・不調</button>
+            </div>
+          </div>
+
+          <div class="gut-row" style="margin-bottom:0;">
+            <div class="gut-row-lbl">4. 任意タグ（当てはまるものだけ）</div>
+            <div id="gut-tags-wrap" class="tag-wrap" style="margin-top:4px;"></div>
+          </div>
         </div>
 
         <div class="field" style="margin-bottom:10px;">
@@ -1336,6 +1446,12 @@
 
     const STORE_KEY = 'rhythm_fujihill_va5_v3';
     const SYM_TAGS = ['頭痛', 'むくみ', '腹痛', 'だるさ', '眠気', '首肩こり'];
+    const GUT_TAGS = ['カフェイン遅め', '甘いもの多め', '脂っこい', '水分不足'];
+    const GUT_LABELS = {
+      am: { good: '◎しっかり', fair: '△軽め・偏り', poor: '✕抜き・ほぼなし' },
+      pm: { good: '◎軽め・早め', fair: '△普通', poor: '✕重い・遅い' },
+      gut: { good: '◎スッキリ', fair: '△少し重い', poor: '✕胃もたれ・不調' }
+    };
     const MOOD_LABELS = {
       '-2': '-2: かなり落ち込み',
       '-1': '-1: やや低め',
@@ -1394,13 +1510,13 @@
     function createDemoState() {
       const logs = {};
       const samples = [
-        { d: -6, wake: '07:10', bed: '23:35', sleep: 7.0, bbMax: 66, bbMin: 22, stress: 34, hrv: 54, rhr: 55, mood: -1, sym: 2, tags: ['眠気'], anchors: ['light', 'breakfast'], step: 0, memo: '少し起きるのが重かった。' },
-        { d: -5, wake: '06:55', bed: '23:20', sleep: 7.3, bbMax: 74, bbMin: 25, stress: 30, hrv: 57, rhr: 54, mood: 0, sym: 1, tags: [], anchors: ['wake', 'light', 'breakfast'], step: 1, memo: '着替えまでできた。' },
-        { d: -4, wake: '06:40', bed: '23:10', sleep: 7.5, bbMax: 82, bbMin: 28, stress: 25, hrv: 60, rhr: 53, mood: 0, sym: 0, tags: [], anchors: ['wake', 'light', 'breakfast', 'exercise', 'sleep_prep'], step: 3, memo: '15分ゆるポタが気持ちよかった。' },
-        { d: -3, wake: '06:35', bed: '23:05', sleep: 7.6, bbMax: 84, bbMin: 29, stress: 24, hrv: 61, rhr: 53, mood: 0, sym: 0, tags: [], anchors: ['wake', 'light', 'breakfast', 'sleep_prep'], step: 2, memo: '穏やかに過ごせた。' },
-        { d: -2, wake: '06:50', bed: '23:15', sleep: 7.2, bbMax: 73, bbMin: 24, stress: 31, hrv: 56, rhr: 55, mood: 0, sym: 1, tags: ['むくみ'], anchors: ['wake', 'light', 'breakfast', 'exercise'], step: 3, memo: '黄体期で少しむくみあり。' },
-        { d: -1, wake: '06:55', bed: '23:20', sleep: 7.1, bbMax: 71, bbMin: 23, stress: 32, hrv: 55, rhr: 55, mood: 0, sym: 1, tags: ['眠気'], anchors: ['wake', 'light', 'breakfast'], step: 0, memo: '無理せず朝日だけ浴びた。' },
-        { d: 0, wake: '06:45', bed: '23:10', sleep: 7.4, bbMax: 78, bbMin: 26, stress: 28, hrv: 58, rhr: 54, mood: 0, sym: 1, tags: ['眠気'], anchors: ['wake', 'light', 'breakfast'], step: 2, memo: 'カーテンを開けて5分だけ回せた。' }
+        { d: -6, wake: '07:10', bed: '23:35', sleep: 7.0, bbMax: 66, bbMin: 22, stress: 34, hrv: 54, rhr: 55, mood: -1, sym: 2, tags: ['眠気'], mealAM: 'poor', mealPM: 'poor', gut: 'fair', gutTags: ['水分不足'], anchors: ['light', 'breakfast'], step: 0, memo: '少し起きるのが重かった。' },
+        { d: -5, wake: '06:55', bed: '23:20', sleep: 7.3, bbMax: 74, bbMin: 25, stress: 30, hrv: 57, rhr: 54, mood: 0, sym: 1, tags: [], mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 1, memo: '着替えまでできた。' },
+        { d: -4, wake: '06:40', bed: '23:10', sleep: 7.5, bbMax: 82, bbMin: 28, stress: 25, hrv: 60, rhr: 53, mood: 0, sym: 0, tags: [], mealAM: 'good', mealPM: 'good', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast', 'exercise', 'sleep_prep'], step: 3, memo: '15分ゆるポタが気持ちよかった。' },
+        { d: -3, wake: '06:35', bed: '23:05', sleep: 7.6, bbMax: 84, bbMin: 29, stress: 24, hrv: 61, rhr: 53, mood: 0, sym: 0, tags: [], mealAM: 'good', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast', 'sleep_prep'], step: 2, memo: '穏やかに過ごせた。' },
+        { d: -2, wake: '06:50', bed: '23:15', sleep: 7.2, bbMax: 73, bbMin: 24, stress: 31, hrv: 56, rhr: 55, mood: 0, sym: 1, tags: ['むくみ'], mealAM: 'fair', mealPM: 'poor', gut: 'fair', gutTags: ['甘いもの多め'], anchors: ['wake', 'light', 'breakfast', 'exercise'], step: 3, memo: '黄体期で少しむくみあり。' },
+        { d: -1, wake: '06:55', bed: '23:20', sleep: 7.1, bbMax: 71, bbMin: 23, stress: 32, hrv: 55, rhr: 55, mood: 0, sym: 1, tags: ['眠気'], mealAM: 'fair', mealPM: 'fair', gut: 'fair', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 0, memo: '無理せず朝日だけ浴びた。' },
+        { d: 0, wake: '06:45', bed: '23:10', sleep: 7.4, bbMax: 78, bbMin: 26, stress: 28, hrv: 58, rhr: 54, mood: 0, sym: 1, tags: ['眠気'], mealAM: 'fair', mealPM: 'fair', gut: 'good', gutTags: [], anchors: ['wake', 'light', 'breakfast'], step: 2, memo: 'カーテンを開けて5分だけ回せた。' }
       ];
       samples.forEach(s => {
         const dt = addDays(TODAY, s.d);
@@ -1447,6 +1563,10 @@
     let formMood = 0;
     let formSym = 0;
     let formTags = [];
+    let formMealAM = 'fair';
+    let formMealPM = 'fair';
+    let formGut = 'good';
+    let formGutTags = [];
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let resetArmed = false;
@@ -1574,10 +1694,14 @@
       const stress = log.stress != null ? Number(log.stress) : null;
       const mood = log.mood != null ? Number(log.mood) : 0;
       const sym = log.sym != null ? Number(log.sym) : 0;
+      const mealAM = log.mealAM || 'fair';
+      const mealPM = log.mealPM || 'fair';
+      const gut = log.gut || 'good';
       const drift = wakeDiffMins(log.wake, app.settings.targetWake);
       const absDrift = drift != null ? Math.abs(drift) : null;
       const sensWx = (app.settings.wxSens === 'high' && wx.rank >= 1) || (app.settings.wxSens === 'mid' && wx.rank >= 2);
       const cycleWxOverlap = cyc.sensitive && wx.rank >= 1;
+      const gutStrain = (gut === 'poor') || (mealAM === 'poor' && mealPM === 'poor') || (mealPM === 'poor' && gut === 'fair');
 
       let vCls = 'verdict-go';
       let title = '🟢 GO（無理なく動ける日）';
@@ -1592,11 +1716,40 @@
         vCls = 'verdict-rest';
         title = '🔴 REST（回復優先）';
         msg = 'エネルギーが低めのサインです。今日は自転車に乗らなくて大丈夫。朝起きてカーテンを開けられただけで100点です。ゆっくり休んで回復を優先しましょう。';
-      } else if ((absDrift != null && absDrift > 45) || cycleWxOverlap || sensWx || sym >= 2 || (bbMax != null && bbMax < 65) || (stress != null && stress >= 40) || mood === -1) {
+      } else if ((absDrift != null && absDrift > 45) || cycleWxOverlap || sensWx || sym >= 2 || (bbMax != null && bbMax < 65) || (stress != null && stress >= 40) || mood === -1 || gutStrain) {
         vCls = 'verdict-modify';
         title = '🟡 MODIFY（ゆるめ調整）';
-        msg = '少し疲れやリズムの揺らぎ、または周期・気圧の影響が出ています。今日はZ1の15分ゆるポタやストレッチに留め、生活リズムを整えることを優先しましょう。';
+        msg = gutStrain
+          ? '胃腸が少しお疲れのサインです。内臓が疲れていると睡眠の質や朝の目覚めにも影響しやすいため、今日は消化に優しい食事と軽い動きに留めましょう。'
+          : '少し疲れやリズムの揺らぎ、または周期・気圧の影響が出ています。今日はZ1の15分ゆるポタやストレッチに留め、生活リズムを整えることを優先しましょう。';
       }
+
+      // Gentle Gut-Sleep Feedback Banner
+      let gutFeedback = '';
+      if (gut === 'poor') {
+        gutFeedback = '🍵 胃腸ケアメモ：胃もたれ・不調がある日は、内臓を休ませることが一番の睡眠対策です。まずは白湯や温かいスープから始め、おにぎりやうどんなど消化に優しい糖質でゆっくりエネルギーを補いましょう。';
+      } else if (mealAM === 'poor' && mealPM === 'poor') {
+        gutFeedback = '🍙 食事×睡眠メモ：朝昼が少なめだと夜に重くなりやすく、消化のために深部体温が下がらず睡眠が浅くなりがちです。完璧を目指さず、朝昼に「ゆで卵・ヨーグルト・小さなおにぎり」など10秒で食べられるものを1つだけ足してみませんか？';
+      } else if (mealPM === 'poor' && gut === 'fair') {
+        gutFeedback = '🍵 胃腸ケアメモ：昨夜の食事が少し重め・遅めだった分、内臓がまだ少し働いています。今日は温かい飲み物で胃をいたわり、今夜は少し軽め・早めを意識すると翌朝の目覚めがぐっと楽になります。';
+      } else if (mealAM === 'poor') {
+        gutFeedback = '🍌 朝昼サポート：忙しい朝昼は無理にバランスを完璧にしなくて大丈夫。バナナやプロテイン、チーズなど「10秒で口に入れられる1品」があるだけで、夜のドカ食いと睡眠の質低下をやさしく防げます。';
+      }
+
+      const gutStatusText = gut === 'poor' ? '胃腸お疲れ' : (mealPM === 'poor' ? '夜重め' : (mealAM === 'poor' ? '朝昼少なめ' : (gut === 'fair' ? '少し重い' : '良好')));
+      const gutTone = gut === 'poor' ? 'tone-danger' : ((mealAM === 'poor' || mealPM === 'poor' || gut === 'fair') ? 'tone-warn' : 'tone-ok');
+
+      const axes = [
+        { k: '生活リズム', v: drift != null ? `ズレ ${drift >= 0 ? '+' : ''}${drift}分` : '未入力', cls: (absDrift == null || absDrift <= 30) ? 'tone-ok' : 'tone-warn' },
+        { k: '自律神経/HRV', v: `HRV ${log.hrv ?? '--'} / RHR ${log.rhr ?? '--'}`, cls: cyc.key === 'luteal' ? 'tone-purple' : 'tone-ok' },
+        { k: '気分', v: mood === 0 ? '安定 (0)' : (mood > 0 ? `高め (+${mood})` : `低め (${mood})`), cls: mood >= 2 || (sleep != null && sleep < 6 && mood >= 1) ? 'tone-purple' : (mood <= -2 ? 'tone-danger' : 'tone-ok') },
+        { k: '周期', v: `${cyc.label} Day ${cyc.day}`, cls: cyc.tone },
+        { k: '気圧', v: `${wx.icon} ${wx.pNow}hPa`, cls: wx.rank >= 1 ? 'tone-warn' : 'tone-blue' },
+        { k: '🍽️ 食事・胃腸', v: gutStatusText, cls: gutTone }
+      ];
+
+      return { vCls, title, msg, axes, cyc, wx, log, drift, cycleWxOverlap, gutFeedback };
+    }
 
       const axes = [
         { k: '生活リズム', v: drift != null ? `ズレ ${drift >= 0 ? '+' : ''}${drift}分` : '未入力', cls: (absDrift == null || absDrift <= 30) ? 'tone-ok' : 'tone-warn' },
@@ -1715,6 +1868,14 @@
           <div class="axis-k">${a.k}</div>
           <div class="axis-v tabular">${a.v}</div>
         </div>`).join('');
+
+      const gutBanner = document.getElementById('gut-feedback-banner');
+      if (ev.gutFeedback) {
+        gutBanner.textContent = ev.gutFeedback;
+        gutBanner.classList.remove('hidden');
+      } else {
+        gutBanner.classList.add('hidden');
+      }
 
       document.getElementById('wx-city-lbl').textContent = `📍 ${ev.wx.city}`;
       const wxB = document.getElementById('wx-level-badge');
@@ -1859,6 +2020,26 @@
       document.querySelectorAll('.sym-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.s) === s));
     }
 
+    function setGutOpt(group, val) {
+      if (group === 'am') formMealAM = val;
+      if (group === 'pm') formMealPM = val;
+      if (group === 'gut') formGut = val;
+      document.querySelectorAll(`.gut-btn[data-g="${group}"]`).forEach(b => {
+        b.classList.remove('active-good', 'active-fair', 'active-poor');
+        if (b.dataset.v === val) b.classList.add(`active-${val}`);
+      });
+    }
+
+    function renderGutTags() {
+      document.getElementById('gut-tags-wrap').innerHTML = GUT_TAGS.map(t => `
+        <button type="button" class="tag-btn ${formGutTags.includes(t) ? 'active' : ''}" onclick="toggleGutTag('${t}')">${t}</button>`).join('');
+    }
+
+    function toggleGutTag(t) {
+      formGutTags = formGutTags.includes(t) ? formGutTags.filter(x => x !== t) : [...formGutTags, t];
+      renderGutTags();
+    }
+
     function loadMorningForm(dt) {
       document.getElementById('log-date').value = dt;
       const l = app.logs[dt] || {};
@@ -1875,6 +2056,11 @@
       setSym(l.sym ?? 0);
       formTags = [...(l.tags || [])];
       renderSymTags();
+      setGutOpt('am', l.mealAM || 'fair');
+      setGutOpt('pm', l.mealPM || 'fair');
+      setGutOpt('gut', l.gut || 'good');
+      formGutTags = [...(l.gutTags || [])];
+      renderGutTags();
       updateWakeDiffHint();
     }
 
@@ -1894,6 +2080,10 @@
         mood: formMood,
         sym: formSym,
         tags: [...formTags],
+        mealAM: formMealAM,
+        mealPM: formMealPM,
+        gut: formGut,
+        gutTags: [...formGutTags],
         memo: document.getElementById('in-memo').value.trim(),
         anchors: prev.anchors || [],
         step: prev.step ?? 0
@@ -2051,6 +2241,7 @@
       md += `- 睡眠: ${l.sleep ?? '--'}h | Body Battery: Max ${l.bbMax ?? '--'} / Min ${l.bbMin ?? '--'} | ストレス: ${l.stress ?? '--'}\n`;
       md += `- HRV / RHR: ${l.hrv ?? '--'}ms / ${l.rhr ?? '--'}bpm\n`;
       md += `- 気分: ${MOOD_LABELS[String(l.mood ?? 0)]} | つらさ: ${l.sym ?? 0}/5 (${(l.tags || []).join('・') || 'なし'})\n`;
+      md += `- 食事・胃腸: 朝昼=${GUT_LABELS.am[l.mealAM || 'fair']} / 夜=${GUT_LABELS.pm[l.mealPM || 'fair']} / 胃腸=${GUT_LABELS.gut[l.gut || 'good']}${(l.gutTags || []).length ? ' [' + l.gutTags.join('・') + ']' : ''}\n`;
       md += `- 周期: ${ev.cyc.label} (Day ${ev.cyc.day}/${app.settings.cycleLen})\n`;
       md += `- 天気・気圧 (${ev.wx.city}): ${ev.wx.text} ${ev.wx.temp}℃ / ${ev.wx.pNow}hPa (6h:${ev.wx.d6} / 24h:${ev.wx.d24}) [${ev.wx.level}]\n`;
       md += `- 富士ヒルまで: あと${daysLeft}日 (${app.settings.raceGoal}) | メモ: ${l.memo || 'なし'}\n`;
@@ -2058,7 +2249,7 @@
     }
 
     function copyDoctorSummary() {
-      let txt = `【直近7日間の生活リズム・睡眠・気分サマリー (${addDays(TODAY, -6)} 〜 ${TODAY})】\n`;
+      let txt = `【直近7日間の生活リズム・睡眠・気分・胃腸サマリー (${addDays(TODAY, -6)} 〜 ${TODAY})】\n`;
       for (let i = -6; i <= 0; i++) {
         const dt = addDays(TODAY, i);
         const l = app.logs[dt];
@@ -2068,7 +2259,8 @@
           const d = wakeDiffMins(l.wake, app.settings.targetWake);
           const dStr = d != null ? `(${d >= 0 ? '+' : ''}${d}分)` : '';
           const tags = (l.tags || []).length ? ` [${l.tags.join('/')}]` : '';
-          txt += `- ${dt}: 起床${l.wake || '--'}${dStr} / 睡眠${l.sleep ?? '--'}h / 気分${l.mood > 0 ? '+' + l.mood : (l.mood ?? 0)} / BB ${l.bbMax ?? '--'}${tags}${l.memo ? ' — ' + l.memo : ''}\n`;
+          const gutStr = ` / 食事(朝昼:${GUT_LABELS.am[l.mealAM || 'fair']} 夜:${GUT_LABELS.pm[l.mealPM || 'fair']} 胃腸:${GUT_LABELS.gut[l.gut || 'good']})`;
+          txt += `- ${dt}: 起床${l.wake || '--'}${dStr} / 睡眠${l.sleep ?? '--'}h / 気分${l.mood > 0 ? '+' + l.mood : (l.mood ?? 0)} / BB ${l.bbMax ?? '--'}${gutStr}${tags}${l.memo ? ' — ' + l.memo : ''}\n`;
         }
       }
       copyText(txt, '受診用7日間サマリーをコピーしました');
